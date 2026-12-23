@@ -999,6 +999,48 @@ button {
   color: var(--text-muted);
 }
 
+.projects-group {
+  margin: 0 0 18px;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.projects-group-next {
+  margin-top: 48px;
+}
+
+.work-card h3 {
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 1.08rem;
+}
+
+.work-card p {
+  flex: none;
+  margin-bottom: 12px;
+}
+
+.project-detail strong {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #9ecbff;
+}
+
+.project-card .project-result {
+  color: var(--text);
+}
+
+.work-card .chips {
+  margin-top: auto;
+  padding-top: 6px;
+}
+
 .project-card:hover .skill-icon {
   transform: rotate(-10deg) scale(1.1);
 }
