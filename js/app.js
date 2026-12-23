@@ -134,6 +134,20 @@
 
   function renderProjects() {
     const p = t().projects;
+    $('#work-grid').innerHTML = WORK_PROJECTS.map((proj, i) => {
+      const w = p.work[i];
+      return `
+      <article class="card project-card work-card reveal" style="--delay:${(i % 3) * 0.08}s">
+        <div class="project-top">
+          <span class="skill-icon"><i class="${proj.icon}"></i></span>
+        </div>
+        <h3>${w.title}</h3>
+        <p>${w.desc}</p>
+        <p class="project-detail"><strong>${p.roleLabel}</strong>${w.role}</p>
+        <p class="project-detail project-result"><strong>${p.resultLabel}</strong>${w.result}</p>
+        <div class="chips">${proj.tags.map(s => `<span class="chip">${s}</span>`).join('')}</div>
+      </article>`;
+    }).join('');
     $('#projects-grid').innerHTML = PROJECTS.map((proj, i) => `
       <a class="card project-card reveal" style="--delay:${(i % 3) * 0.08}s" href="https://github.com/andrem08/${proj.repo}" target="_blank" rel="noopener">
         <div class="project-top">

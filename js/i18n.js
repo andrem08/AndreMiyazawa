@@ -51,6 +51,15 @@ const SKILL_ITEMS = [
   ['Git', 'Datadog', 'Grafana', 'Power BI', 'Excel']
 ];
 
+// Projetos profissionais na Rede (textos em LANGUAGES[lang].projects.work, mesma ordem)
+const WORK_PROJECTS = [
+  { icon: 'fa-solid fa-route', tags: ['Apex', 'OAuth2 / STS', 'mTLS', 'API Gateway', 'Datadog'] },
+  { icon: 'fa-brands fa-golang', tags: ['Go', 'API Gateway', 'Secrets Manager', 'EKS'] },
+  { icon: 'fa-solid fa-lock', tags: ['Go', 'Node.js', 'Python', 'EKS', 'IAM', 'Glue'] },
+  { icon: 'fa-brands fa-salesforce', tags: ['Apex', 'Flow', 'Salesforce CPQ', 'REST'] },
+  { icon: 'fa-solid fa-trophy', tags: ['Python', 'AWS Glue', 'CloudWatch'] }
+];
+
 // Projetos públicos no GitHub (github.com/andrem08)
 const PROJECTS = [
   { repo: 'ShinyHealthCare', icon: 'fa-solid fa-heart-pulse', tags: ['R', 'Shiny', 'Estatística'] },
@@ -155,7 +164,7 @@ const LANGUAGES = {
               date: 'Jan 2026 — atual',
               current: true,
               bullets: [
-                'Liderei a migração do credenciamento na <b>Salesforce</b> para a <b>nova governança de APIs</b> do banco. Mapeei 27 integrações por gateway, implementei as chamadas em <b>Apex</b> com <b>OAuth2/STS</b>, <b>mTLS</b> e headers de rastreabilidade e alinhei a migração com 4 times donos de APIs. Executei o piloto com operações reais, sem nenhuma chamada ao legado, e acompanhei o rollout no <b>Datadog</b>: 14 integrações migradas e 8 dispensadas.',
+                'Liderei a migração do credenciamento na <b>Salesforce</b> para a <b>nova governança de APIs</b> do banco. Mapeei 27 integrações por gateway, implementei as chamadas em <b>Apex</b> com <b>OAuth2/STS</b>, <b>mTLS</b> e headers de rastreabilidade e alinhei a migração com 4 times donos de APIs. Executei o piloto sem nenhuma chamada ao legado e acompanhei o rollout no <b>Datadog</b>: 14 integrações migradas e 8 dispensadas.',
                 'Fui o ponto focal da jornada de <b>agrupamento de lojistas</b>, que tinha incidentes frequentes e ninguém que concentrasse o conhecimento. Mapeei 9 problemas (4 críticos), refinei as histórias e, com o time, resolvemos 7. Participei da concepção da nova <b>API de grupo econômico</b>, migrei a jornada para ela e entreguei a cadeia societária por CNPJ no back-end e no front-end, documentando o domínio para o time.',
                 'Adaptei o credenciamento ao <b>CNPJ alfanumérico</b>, o novo formato definido pela Receita Federal. Ajustei os dados cadastrais e a consulta de propostas em <b>Apex</b> e <b>LWC</b> e testei de ponta a ponta as telas de gestão de propostas, status da conta e acompanhamento dos credenciamentos. A adaptação saiu em etapas entre abril e agosto de 2026.',
                 'Desenvolvi o <b>microfrontend em Angular</b> e as <b>APIs em Go</b> de um painel para gestores comerciais com um resumo inteligente gerado por <b>IA generativa</b>. Construí as APIs que alimentam o painel, integrei o front ao portal web da área comercial e levei as duas partes até produção em cerca de um mês.'
@@ -246,7 +255,43 @@ const LANGUAGES = {
     projects: {
       eyebrow: '// projetos',
       title: 'Projetos',
-      sub: 'Projetos pessoais e acadêmicos com código aberto no GitHub.',
+      sub: 'O que construí na Rede e projetos pessoais e acadêmicos com código aberto no GitHub.',
+      workLabel: 'Na Rede',
+      personalLabel: 'Pessoais e acadêmicos',
+      roleLabel: 'Meu papel',
+      resultLabel: 'Resultado',
+      work: [
+        {
+          title: 'Migração para a nova governança de APIs',
+          desc: 'O banco passou a exigir que todas as integrações usassem novos gateways com autenticação forte. Mapeei as rotas do credenciamento e migrei as chamadas do CRM para OAuth2/STS, mTLS e headers de rastreabilidade.',
+          role: 'Liderei a frente de credenciamento: inventário, implementação, alinhamento com 4 times donos de APIs e piloto.',
+          result: '27 integrações mapeadas, 14 migradas e 8 dispensadas. Piloto com operações reais sem nenhuma chamada ao legado.'
+        },
+        {
+          title: 'Middleware em Go para o gerenciador de terminais',
+          desc: 'O CRM precisava consultar o número lógico dos terminais de cada estabelecimento num sistema sem integração direta. A solução foi um middleware em Go exposto pelo API Gateway, com segredos no Secrets Manager, rodando em EKS.',
+          role: 'Criei o repositório e testei nos três ambientes. Depois migrei a rota para a nova governança de APIs e reforcei a segurança.',
+          result: 'Em produção desde 2025, sob minha responsabilidade.'
+        },
+        {
+          title: 'Remediação de segurança em microsserviços',
+          desc: 'Vulnerabilidades em serviços e jobs da squad: TLS, mascaramento de PII nos logs (inclusive no modo debug), segredos expostos, IAM com privilégio mínimo, containers sem root e timeouts.',
+          role: 'Desenvolvi as correções, validei o uso com os donos antes de descomissionar e defendi as mudanças no comitê de mudanças.',
+          result: '3 serviços remediados, 1 aplicação descomissionada e 1 repositório arquivado antes do congelamento de fim de ano.'
+        },
+        {
+          title: 'Remoção do Salesforce CPQ',
+          desc: 'A jornada comercial dependia de um pacote gerenciado crítico que seria desligado, e a operação não podia parar. As consultas e gravações no pacote foram trocadas por APIs de proposta.',
+          role: 'Participei da frente: fiz a substituição nos Flows de formalização PJ e renegociação, refiz a criação do contrato e dei suporte ao go-live.',
+          result: 'Pacote desligado com a jornada funcionando.'
+        },
+        {
+          title: 'Logging seguro com mascaramento de PII',
+          desc: 'Cada time reimplementava o mascaramento de CPF, CNPJ, e-mail e tokens nos logs. A proposta foi uma camada que mascara dados sensíveis antes de chegarem à observabilidade; o MVP foi uma SDK em Python num job AWS Glue.',
+          role: 'Idealizei a proposta e coordenei o time de 5 pessoas. A SDK foi escrita por colegas do time.',
+          result: '3º lugar em hackathon interno de segurança. O projeto foi levado para avaliação de continuidade.'
+        }
+      ],
       code: 'Código',
       all: 'Ver todos no GitHub',
       items: {
@@ -371,7 +416,7 @@ const LANGUAGES = {
               date: 'Jan 2026 — present',
               current: true,
               bullets: [
-                'Led the migration of merchant onboarding in <b>Salesforce</b> to the bank\'s <b>new API governance</b>. I mapped 27 integrations by gateway, implemented the calls in <b>Apex</b> with <b>OAuth2/STS</b>, <b>mTLS</b> and tracing headers, and aligned the migration with 4 API-owning teams. I ran the pilot with real operations and no legacy calls, then monitored the rollout in <b>Datadog</b>: 14 integrations migrated and 8 retired.',
+                'Led the migration of merchant onboarding in <b>Salesforce</b> to the bank\'s <b>new API governance</b>. I mapped 27 integrations by gateway, implemented the calls in <b>Apex</b> with <b>OAuth2/STS</b>, <b>mTLS</b> and tracing headers, and aligned the migration with 4 API-owning teams. I ran the pilot with no legacy calls, then monitored the rollout in <b>Datadog</b>: 14 integrations migrated and 8 retired.',
                 'Was the focal point for the <b>merchant grouping</b> journey, which had frequent incidents and no one holding the domain knowledge. I mapped 9 issues (4 critical), refined the stories and, with the team, resolved 7. I helped design the new <b>economic-group API</b>, migrated the journey to it and delivered the corporate ownership chain by CNPJ on back end and front end, documenting the domain for the team.',
                 'Adapted onboarding to the <b>alphanumeric CNPJ</b>, the new company ID format set by the Brazilian tax authority. I updated registration data and the proposal lookup in <b>Apex</b> and <b>LWC</b>, and tested end to end the proposal management, account status and onboarding tracking screens. The work shipped in stages between April and August 2026.',
                 'Built the <b>Angular micro-frontend</b> and the <b>Go APIs</b> of a dashboard for sales managers with a smart summary generated by <b>generative AI</b>. I built the APIs that feed the dashboard, integrated the front end into the sales web portal and took both parts to production in about a month.'
@@ -462,7 +507,43 @@ const LANGUAGES = {
     projects: {
       eyebrow: '// projects',
       title: 'Projects',
-      sub: 'Personal and academic open-source projects on GitHub.',
+      sub: 'What I built at Rede, plus personal and academic open-source projects on GitHub.',
+      workLabel: 'At Rede',
+      personalLabel: 'Personal and academic',
+      roleLabel: 'My role',
+      resultLabel: 'Result',
+      work: [
+        {
+          title: 'Migration to the new API governance',
+          desc: 'The bank started requiring every integration to go through new gateways with strong authentication. I mapped the onboarding routes and migrated the CRM calls to OAuth2/STS, mTLS and tracing headers.',
+          role: 'Led the onboarding front: inventory, implementation, alignment with 4 API-owning teams and the pilot.',
+          result: '27 integrations mapped, 14 migrated and 8 retired. Pilot with real operations and no legacy calls.'
+        },
+        {
+          title: 'Go middleware for terminal management',
+          desc: 'The CRM needed the logical number of each merchant\'s terminals from a system with no direct integration. The answer was a Go middleware exposed through API Gateway, with secrets in Secrets Manager, running on EKS.',
+          role: 'Created the repository and tested it across three environments. Later migrated the route to the new API governance and hardened its security.',
+          result: 'In production since 2025, under my ownership.'
+        },
+        {
+          title: 'Security remediation in microservices',
+          desc: 'Vulnerabilities in the squad\'s services and jobs: TLS, PII masking in logs (including debug mode), exposed secrets, least-privilege IAM, non-root containers and timeouts.',
+          role: 'Built the fixes, confirmed usage with owners before decommissioning and defended the changes at the change advisory board.',
+          result: '3 services remediated, 1 application decommissioned and 1 repository archived before the year-end freeze.'
+        },
+        {
+          title: 'Salesforce CPQ removal',
+          desc: 'The sales journey depended on a critical managed package that was being shut down, and operations could not stop. Package queries and writes were replaced with proposal APIs.',
+          role: 'Part of the team: replaced the package in the business formalization and renegotiation Flows, rebuilt contract creation and supported the go-live.',
+          result: 'Package shut down with the journey working.'
+        },
+        {
+          title: 'Secure logging with PII masking',
+          desc: 'Every team re-implemented masking of personal IDs, company IDs, e-mails and tokens in logs. The idea: a layer that masks sensitive data before it reaches observability; the MVP was a Python SDK in an AWS Glue job.',
+          role: 'Came up with the idea and coordinated the 5-person team. The SDK was written by teammates.',
+          result: '3rd place in an internal security hackathon. The project was taken forward for evaluation.'
+        }
+      ],
       code: 'Code',
       all: 'See all on GitHub',
       items: {
