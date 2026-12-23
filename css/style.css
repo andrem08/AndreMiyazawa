@@ -1122,6 +1122,10 @@ button {
   margin-top: 14px;
 }
 
+.work-card.open {
+  cursor: pointer;
+}
+
 .work-card.open .work-toggle i {
   transform: rotate(180deg);
 }
