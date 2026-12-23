@@ -1040,9 +1040,38 @@ button {
   grid-auto-flow: dense;
 }
 
-/* Card aberto ocupa a linha inteira, com os detalhes em duas colunas */
-.work-card.open {
+/* Card aberto (e o projeto em destaque) ocupa a linha inteira, com os detalhes em duas colunas */
+.work-card.open,
+.work-featured {
   grid-column: 1 / -1;
+}
+
+.work-featured h3 {
+  font-size: 1.3rem;
+}
+
+.work-featured > p {
+  max-width: 820px;
+  font-size: 0.98rem;
+}
+
+.work-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 40px;
+  margin: 4px 0 18px;
+}
+
+.work-stats strong {
+  display: block;
+  font-size: 1.9rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.work-stats span {
+  font-size: 0.84rem;
+  color: var(--text-muted);
 }
 
 .work-details {
