@@ -347,7 +347,19 @@
       const btn = e.target.closest('.read-more');
       if (!btn) return;
       const card = btn.closest('.timeline-card');
+      const desc = card.querySelector('.timeline-desc');
+      // Anima até a altura real do texto; ao fim, a altura fica livre (CSS: none)
+      desc.style.maxHeight = `${desc.offsetHeight}px`;
+      void desc.offsetHeight;
       const open = card.classList.toggle('expanded');
+      if (open) {
+        desc.style.maxHeight = `${desc.scrollHeight}px`;
+        desc.addEventListener('transitionend', () => {
+          if (card.classList.contains('expanded')) desc.style.maxHeight = '';
+        }, { once: true });
+      } else {
+        desc.style.maxHeight = '';
+      }
       btn.setAttribute('aria-expanded', String(open));
       btn.querySelector('span').textContent = open ? t().experience.readLess : t().experience.readMore;
     });
