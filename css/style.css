@@ -1036,7 +1036,8 @@ button {
   color: var(--text);
 }
 
-#work-grid {
+#work-grid,
+#projects-grid {
   grid-auto-flow: dense;
 }
 
