@@ -1215,13 +1215,6 @@ button {
   font-weight: 600;
 }
 
-.role-note {
-  margin: -4px 0 10px;
-  font-size: 0.9rem;
-  font-style: italic;
-  color: var(--text-muted);
-}
-
 .date-pill {
   display: inline-flex;
   align-items: center;

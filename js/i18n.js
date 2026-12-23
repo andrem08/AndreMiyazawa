@@ -154,32 +154,31 @@ const LANGUAGES = {
               title: 'Engenheiro de Software Júnior · Criação e Gestão de Negócios',
               date: 'Jan 2026 — atual',
               current: true,
-              note: 'Novo time, mesma jornada de credenciamento de lojistas, agora junto com a abertura de conta PJ.',
               bullets: [
-                'Liderei a migração do credenciamento para a <b>nova governança de APIs</b> do banco, com <b>OAuth2</b>, <b>mTLS</b> e <b>API Gateway</b>: 27 integrações mapeadas, 14 migradas e piloto sem chamadas ao legado.',
-                'Desenvolvi a nova <b>formalização PJ</b> em <b>LWC</b>, <b>Apex</b> e <b>Flow</b>, integrada à abertura de conta PJ e ao serviço em <b>Go</b> que envia a proposta ao cadastro.',
-                'Desenvolvi o <b>microfrontend em Angular</b> e a <b>API em Go</b> de um resumo com <b>IA generativa</b> para gestores comerciais.',
-                'Assumi como ponto focal o <b>agrupamento de lojistas</b>: com o time, tratamos 7 de 9 problemas mapeados, e migrei a jornada para a nova API de grupo econômico.',
-                'Corrigi vulnerabilidades em serviços <b>Go</b> e <b>Node.js</b> e jobs <b>Python</b> na <b>AWS</b> (EKS, IAM, Secrets Manager, Glue): 3 serviços corrigidos, 1 aplicação desativada.'
+                'Liderei a migração do credenciamento na <b>Salesforce</b> para a <b>nova governança de APIs</b> do banco. Mapeei 27 integrações por gateway, implementei as chamadas em <b>Apex</b> com <b>OAuth2/STS</b>, <b>mTLS</b> e headers de rastreabilidade e alinhei a migração com 4 times donos de APIs. Executei o piloto com operações reais, sem nenhuma chamada ao legado, e acompanhei o rollout no <b>Datadog</b>: 14 integrações migradas e 8 dispensadas.',
+                'Fui o ponto focal da jornada de <b>agrupamento de lojistas</b>, que tinha incidentes frequentes e ninguém que concentrasse o conhecimento. Mapeei 9 problemas (4 críticos), refinei as histórias e, com o time, resolvemos 7. Participei da concepção da nova <b>API de grupo econômico</b>, migrei a jornada para ela e entreguei a cadeia societária por CNPJ no back-end e no front-end, documentando o domínio para o time.',
+                'Adaptei o credenciamento ao <b>CNPJ alfanumérico</b>, o novo formato definido pela Receita Federal. Ajustei os dados cadastrais e a consulta de propostas em <b>Apex</b> e <b>LWC</b> e testei de ponta a ponta as telas de gestão de propostas, status da conta e acompanhamento dos credenciamentos. A adaptação saiu em etapas entre abril e agosto de 2026.',
+                'Desenvolvi o <b>microfrontend em Angular</b> e as <b>APIs em Go</b> de um painel para gestores comerciais com um resumo inteligente gerado por <b>IA generativa</b>. Construí as APIs que alimentam o painel, integrei o front ao portal web da área comercial e levei as duas partes até produção em cerca de um mês.'
               ]
             },
             {
               title: 'Engenheiro de Software Júnior · Jornada Comercial Rede',
               date: 'Dez 2024 — Dez 2025',
               bullets: [
-                'Liderei a refatoração da <b>jornada de credenciamento de Máquinas Rede</b> no CRM comercial, reconstruindo telas e integrações de API com <b>Apex</b>, <b>LWC</b> e <b>Flow</b>.',
-                'Desenvolvi um <b>painel de gestão tática em LWC</b> que centraliza dados de performance (visitas e agendamentos) em gráficos e tabelas, dando aos gestores visibilidade em tempo real das metas.',
-                'Criei um <b>middleware em Go</b> entre o CRM e o gerenciador de terminais, exposto pelo <b>AWS API Gateway</b>, com <b>Secrets Manager</b> e deploy em <b>EKS</b>. Sigo mantendo o serviço.',
-                'Participei da remoção do <b>Salesforce CPQ</b>: substituí o acesso ao pacote por APIs de proposta nos fluxos de formalização e renegociação.'
+                'Liderei a refatoração da <b>jornada de credenciamento de Máquinas Rede</b> no CRM comercial, reconstruindo telas e integrações de API com <b>Apex</b>, <b>LWC</b> e <b>Flow</b>. Reescrevi a tela de domicílio bancário, troquei o serviço de domicílio por um novo, criei a trava de domicílio e corrigi o preço e a seleção do Pix no fluxo.',
+                'Desenvolvi a nova <b>formalização do credenciamento PJ</b>, integrada à <b>abertura de conta PJ</b>: telas em <b>LWC</b> de domicílio bancário, endereço e assinatura em 4 modalidades, a transformação do payload e os gatilhos de status para o serviço em <b>Go</b> que envia a proposta ao cadastro. Entreguei em etapas, da formalização e renegociação em julho à jornada integrada no fim do ano.',
+                'Desenvolvi um <b>painel de gestão tática em LWC</b> que centraliza dados de performance (visitas e agendamentos) em gráficos e tabelas, dando aos gestores visibilidade em tempo real das metas. Entreguei a primeira versão e três evoluções entre fevereiro e abril de 2025.',
+                'Criei um <b>middleware em Go</b> que permite ao CRM consultar o número lógico dos terminais de cada estabelecimento, num sistema sem integração direta. Exposto pelo <b>AWS API Gateway</b> (VPC endpoint), com segredos no <b>Secrets Manager</b> e deploy em <b>EKS</b>; criei o repositório, testei nos três ambientes e sigo mantendo o serviço.',
+                'Participei da remoção do <b>Salesforce CPQ</b>, um pacote crítico da jornada comercial. Mapeei as consultas e gravações no pacote, troquei esse acesso por APIs de proposta nos <b>Flows</b> de formalização PJ e renegociação, refiz a criação do contrato e dei suporte ao go-live; o pacote foi desligado com a jornada funcionando.'
               ]
             },
             {
               title: 'Estagiário — Desenvolvedor Salesforce',
               date: 'Jun 2023 — Dez 2024',
               bullets: [
-                'Desenvolvi o novo <b>fluxo de credenciamento para Pessoa Física</b>.',
-                'Criei um <b>sistema de monitoramento de logs</b> da jornada de credenciamento, automatizando o tratamento dos dados, o envio para a <b>AWS</b> e dashboards de performance.',
-                'Colaborei na criação de <b>APIs em Go</b> para integrar serviços externos ao Salesforce, com <b>CI/CD</b> e metodologias ágeis.'
+                'Desenvolvi o novo <b>fluxo de credenciamento para Pessoa Física</b> no Salesforce, com telas em <b>LWC</b> e regras de negócio em <b>Apex</b> e <b>Flow</b>. Acompanhei o fluxo de ponta a ponta, do refinamento das histórias com a área de negócio aos testes e à publicação em produção. O fluxo abriu o credenciamento a clientes pessoa física dentro da mesma jornada comercial.',
+                'Criei um <b>sistema de monitoramento de logs</b> da jornada de credenciamento: coletei os eventos do Salesforce, automatizei o tratamento dos dados e o envio para a <b>AWS</b> e montei dashboards de performance para acompanhar volume, erros e tempo de cada etapa da jornada. Os problemas passaram a aparecer nos dashboards, sem depender de consulta manual aos logs.',
+                'Colaborei na criação de <b>APIs em Go</b> para integrar serviços externos ao Salesforce, implementando endpoints e testes e publicando por pipelines de <b>CI/CD</b>, em sprints com o time de produto. Foi meu primeiro contato com Go e com integrações entre o CRM e a nuvem, a base do que faço hoje.'
               ]
             }
           ]
@@ -371,32 +370,31 @@ const LANGUAGES = {
               title: 'Junior Software Engineer · Business Creation and Management',
               date: 'Jan 2026 — present',
               current: true,
-              note: 'New team, same merchant onboarding journey, now together with business account opening.',
               bullets: [
-                'Led the migration of onboarding to the bank\'s <b>new API governance</b>, with <b>OAuth2</b>, <b>mTLS</b> and <b>API Gateway</b>: 27 integrations mapped, 14 migrated and a pilot with no legacy calls.',
-                'Built the new <b>business onboarding formalization</b> in <b>LWC</b>, <b>Apex</b> and <b>Flow</b>, integrated with account opening and the <b>Go</b> service that sends the proposal to registration.',
-                'Built the <b>Angular micro-frontend</b> and the <b>Go API</b> of a <b>generative AI</b> summary for sales managers.',
-                'Took ownership of the <b>merchant grouping</b> journey: with the team we resolved 7 of 9 mapped issues, and I migrated it to the new economic-group API.',
-                'Fixed vulnerabilities in <b>Go</b> and <b>Node.js</b> services and <b>Python</b> jobs on <b>AWS</b> (EKS, IAM, Secrets Manager, Glue): 3 services fixed, 1 application retired.'
+                'Led the migration of merchant onboarding in <b>Salesforce</b> to the bank\'s <b>new API governance</b>. I mapped 27 integrations by gateway, implemented the calls in <b>Apex</b> with <b>OAuth2/STS</b>, <b>mTLS</b> and tracing headers, and aligned the migration with 4 API-owning teams. I ran the pilot with real operations and no legacy calls, then monitored the rollout in <b>Datadog</b>: 14 integrations migrated and 8 retired.',
+                'Was the focal point for the <b>merchant grouping</b> journey, which had frequent incidents and no one holding the domain knowledge. I mapped 9 issues (4 critical), refined the stories and, with the team, resolved 7. I helped design the new <b>economic-group API</b>, migrated the journey to it and delivered the corporate ownership chain by CNPJ on back end and front end, documenting the domain for the team.',
+                'Adapted onboarding to the <b>alphanumeric CNPJ</b>, the new company ID format set by the Brazilian tax authority. I updated registration data and the proposal lookup in <b>Apex</b> and <b>LWC</b>, and tested end to end the proposal management, account status and onboarding tracking screens. The work shipped in stages between April and August 2026.',
+                'Built the <b>Angular micro-frontend</b> and the <b>Go APIs</b> of a dashboard for sales managers with a smart summary generated by <b>generative AI</b>. I built the APIs that feed the dashboard, integrated the front end into the sales web portal and took both parts to production in about a month.'
               ]
             },
             {
               title: 'Junior Software Engineer · Rede Sales Journey',
               date: 'Dec 2024 — Dec 2025',
               bullets: [
-                'Led the refactoring of the <b>Rede card machine onboarding journey</b> in the sales CRM, rebuilding screens and API integrations with <b>Apex</b>, <b>LWC</b> and <b>Flow</b>.',
-                'Built a <b>tactical management dashboard in LWC</b> that centralizes performance data (visits and appointments) in charts and tables, giving managers real-time visibility into goals.',
-                'Created a <b>Go middleware</b> between the CRM and the terminal management system, exposed through <b>AWS API Gateway</b>, with <b>Secrets Manager</b>, deployed on <b>EKS</b>. I still maintain it.',
-                'Took part in removing <b>Salesforce CPQ</b>: replaced package access with proposal APIs in the formalization and renegotiation flows.'
+                'Led the refactoring of the <b>Rede card machine onboarding journey</b> in the sales CRM, rebuilding screens and API integrations with <b>Apex</b>, <b>LWC</b> and <b>Flow</b>. I rewrote the bank account screen, switched to a new bank account service, added the bank account lock and fixed Pix pricing and selection in the flow.',
+                'Built the new <b>business onboarding formalization</b>, integrated with <b>business account opening</b>: <b>LWC</b> screens for bank account, address and signature in 4 modes, the payload transformation and the status triggers for the <b>Go</b> service that sends the proposal to registration. I shipped it in stages, from formalization and renegotiation in July to the integrated journey at year end.',
+                'Built a <b>tactical management dashboard in LWC</b> that centralizes performance data (visits and appointments) in charts and tables, giving managers real-time visibility into goals. I shipped the first version and three iterations between February and April 2025.',
+                'Created a <b>Go middleware</b> that lets the CRM look up the logical number of each merchant\'s terminals in a system with no direct integration. Exposed through <b>AWS API Gateway</b> (VPC endpoint), with secrets in <b>Secrets Manager</b>, deployed on <b>EKS</b>; I created the repository, tested it across three environments and still maintain it.',
+                'Took part in removing <b>Salesforce CPQ</b>, a critical package in the sales journey. I mapped the package queries and writes, replaced them with proposal APIs in the business formalization and renegotiation <b>Flows</b>, rebuilt contract creation and supported the go-live; the package was shut down with the journey working.'
               ]
             },
             {
               title: 'Salesforce Developer Intern',
               date: 'Jun 2023 — Dec 2024',
               bullets: [
-                'Developed the new <b>onboarding flow for individual customers</b>.',
-                'Built a <b>log monitoring system</b> for the onboarding journey, automating data processing, delivery to <b>AWS</b> and performance dashboards.',
-                'Helped build <b>Go APIs</b> integrating external services with Salesforce, using <b>CI/CD</b> and agile methodologies.'
+                'Developed the new <b>onboarding flow for individual customers</b> in Salesforce, with <b>LWC</b> screens and business rules in <b>Apex</b> and <b>Flow</b>. I followed the flow end to end, from refining stories with the business team to testing and release to production. The flow opened onboarding to individual customers within the same sales journey.',
+                'Built a <b>log monitoring system</b> for the onboarding journey: I collected Salesforce events, automated data processing and delivery to <b>AWS</b>, and built performance dashboards to track volume, errors and time spent at each step. Problems started showing up on the dashboards instead of requiring manual log searches.',
+                'Helped build <b>Go APIs</b> integrating external services with Salesforce, implementing endpoints and tests and shipping through <b>CI/CD</b> pipelines, in sprints with the product team. It was my first contact with Go and with CRM-to-cloud integrations, the base of what I do today.'
               ]
             }
           ]
