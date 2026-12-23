@@ -43,12 +43,12 @@ const TECH_MARQUEE = [
 const SKILL_ICONS = ['fa-solid fa-code', 'fa-brands fa-salesforce', 'fa-solid fa-cloud', 'fa-solid fa-database', 'fa-solid fa-layer-group', 'fa-solid fa-screwdriver-wrench'];
 
 const SKILL_ITEMS = [
-  ['Python', 'Go', 'Java', 'JavaScript', 'SQL', 'R'],
+  ['Python', 'Go', 'Java', 'JavaScript', 'TypeScript', 'SQL', 'R'],
   ['Apex', 'LWC', 'Flow', 'SOQL / SOSL', 'Aura', 'Visualforce'],
   ['AWS (EC2, Lambda, S3)', 'Docker', 'Kubernetes', 'CI/CD', 'Terraform'],
   ['PostgreSQL', 'DynamoDB', 'MySQL', 'MongoDB'],
-  ['Node.js', 'React', 'Django', 'RShiny'],
-  ['Git', 'Datadog', 'Grafana', 'Power BI', 'Excel']
+  ['Node.js', 'React', 'Django', 'Vitest', 'RShiny'],
+  ['n8n', 'Git', 'GitHub Actions', 'Datadog', 'Grafana', 'Power BI', 'Excel']
 ];
 
 // Projetos profissionais na Rede (textos em LANGUAGES[lang].projects.work, mesma ordem)
@@ -57,6 +57,14 @@ const WORK_PROJECTS = [
   { icon: 'fa-solid fa-route', tags: ['Apex', 'OAuth2 / STS', 'mTLS', 'API Gateway', 'Datadog'] },
   { icon: 'fa-brands fa-salesforce', tags: ['Apex', 'Flow', 'Salesforce CPQ', 'REST'] },
   { icon: 'fa-solid fa-trophy', tags: ['Python', 'AWS Glue', 'CloudWatch', 'Node.js'] }
+];
+
+// Projetos pessoais com detalhes (textos em LANGUAGES[lang].projects.personalWork, mesma ordem)
+const PERSONAL_WORK = [
+  { icon: 'fa-solid fa-diagram-project', featured: true, tags: ['n8n', 'PostgreSQL', 'ETL', 'REST APIs', 'Microsoft Graph', 'Docusaurus'] },
+  { icon: 'fa-solid fa-chart-line', featured: true, tags: ['R', 'Shiny', 'plotly', 'rstatix', 'ANOVA / MANOVA', 'shinyapps.io'] },
+  { icon: 'fa-brands fa-chrome', tags: ['TypeScript', 'React', 'Chrome Extension', 'Vitest', 'GitHub Actions', 'n8n'] },
+  { icon: 'fa-solid fa-terminal', tags: ['TypeScript', 'Node.js', 'LibreChat', 'SSE', 'Git', 'Vitest'] }
 ];
 
 // Projetos públicos no GitHub (github.com/andrem08)
@@ -126,9 +134,9 @@ const LANGUAGES = {
       eyebrow: '// sobre mim',
       title: 'Quem sou eu',
       text: [
-        `Sou <b>Engenheiro de Software</b> na <b>Rede</b> (Itaú Unibanco), onde desenvolvo soluções <b>Salesforce</b> full-stack e microserviços em <b>AWS</b> com <b>Go</b> e <b>Python</b>.`,
-        'Comecei pela área de dados: modelagem de <b>risco de crédito</b> no Itaú BBA e uma aplicação de <b>machine learning</b> no Inmetro. Essa base analítica ainda orienta a forma como trabalho: decisões guiadas por dados, código testável e foco no resultado para o negócio.',
-        'Na Rede, entrei como estagiário desenvolvedor Salesforce e fui efetivado como engenheiro, atuando hoje do CRM à nuvem.'
+        'Sou <b>Engenheiro de Software</b> na <b>Rede</b>, a empresa de meios de pagamento do <b>Itaú Unibanco</b>. Trabalho na jornada que credencia novos lojistas, das telas e regras de negócio em <b>Salesforce</b> às APIs em <b>Go</b> na <b>AWS</b> que ligam o CRM aos sistemas do banco.',
+        'Cheguei à engenharia pelos dados. Enquanto cursava Sistemas de Informação na <b>USP</b>, construí sozinho no Inmetro um aplicativo completo de análise estatística em <b>R Shiny</b> e, no Itaú BBA, trabalhei com modelos de <b>risco de crédito</b>. Entrei na Rede como estagiário Salesforce, fui efetivado como engenheiro e hoje conduzo frentes inteiras, como a migração das integrações do credenciamento para a nova governança de APIs do banco.',
+        'Dessa trajetória ficou um jeito de trabalhar: entender o problema a fundo antes de escrever código, medir o resultado e deixar tudo documentado para quem vem depois. Também gosto de construir por conta própria: automações e pipelines de dados com <b>n8n</b> e ferramentas de desenvolvimento com <b>IA generativa</b>.'
       ],
       facts: [
         { icon: 'fa-solid fa-location-dot', label: 'Localização', value: 'São Paulo, SP' },
@@ -254,7 +262,7 @@ const LANGUAGES = {
     projects: {
       eyebrow: '// projetos',
       title: 'Projetos',
-      sub: 'O que construí na Rede e projetos pessoais e acadêmicos com código aberto no GitHub.',
+      sub: 'O que construí na Rede e meus projetos pessoais e acadêmicos.',
       workLabel: 'Na Rede',
       personalLabel: 'Pessoais e acadêmicos',
       roleLabel: 'Meu papel',
@@ -320,6 +328,83 @@ const LANGUAGES = {
             'A SDK foi escrita por colegas do time.'
           ],
           result: '3º lugar. O projeto foi levado para avaliação de continuidade.'
+        }
+      ],
+      personalWork: [
+        {
+          title: 'Plataforma de dados com n8n: ERP, horas, chamados e tarefas num só banco',
+          summary: 'Construí no n8n uma plataforma de integração que reúne num banco PostgreSQL os dados de um ERP, do Clockify, do GLPI e do Microsoft Planner. Um orquestrador agenda as cargas, cada fonte tem o próprio sub-fluxo de ETL e toda rodada fica registrada rota a rota, pronta para relatórios e para um painel de acompanhamento.',
+          stats: [
+            { value: '4', label: 'fontes num só banco: ERP, horas, chamados e tarefas' },
+            { value: '30 min', label: 'entre sincronizações automáticas' },
+            { value: '6 anos', label: 'de histórico de horas carregado' }
+          ],
+          problem: 'Os dados financeiros, de horas trabalhadas, de chamados de TI e de tarefas estavam espalhados por quatro sistemas, sem um lugar único para cruzá-los. Cada API tinha as próprias regras: paginação, limites de volume, autenticação por sessão, anos de histórico. E não dava para saber se uma carga tinha rodado inteira, falhado no meio ou gravado só uma parte dos dados.',
+          solution: 'Um workflow orquestrador roda a cada 30 minutos em dias úteis e chama um sub-fluxo por fonte, no modo completo ou só com os últimos 3 meses. Cada sub-fluxo marca a rota como pendente, busca a API com paginação, achata o JSON em colunas, monta um UPSERT dinâmico e grava só o que mudou, registrando numa tabela de controle quantos registros recebeu e quantos alterou. Um roteador único por webhook, com token e fallback 404, atende as chamadas externas e responde 202 nas rotas longas, que seguem em segundo plano.',
+          role: [
+            'Desenhei a orquestração: agendamento por cron, modo completo e modo dos últimos 3 meses, e uma trava que impede duas rodadas ao mesmo tempo.',
+            'ERP: 15 rotas, entre elas pedidos, clientes, contas a pagar e a receber, extratos, centros de custo, notas fiscais, ordens de compra e de serviço, produtos e categorias. Paginação de 250 registros, filtro por data de modificação e um UPSERT que só altera linhas novas ou diferentes.',
+            'Clockify: usuários, projetos, clientes e tags, mais o relatório detalhado de horas com 6 anos de histórico, fatiado em blocos de 2 meses e paginado em 1.000 registros. Depois ampliei a integração para tarefas, grupos, presença e taxas por hora, com remoção segura de lançamentos apagados na origem.',
+            'GLPI: handshake de sessão (initSession) antes das consultas e normalização das respostas, que chegam em formatos diferentes.',
+            'Microsoft Planner e Teams pelo Microsoft Graph, com client credentials do Entra ID: usuários, licenças, grupos, membros, canais, planos, buckets, tarefas, responsáveis, checklists e comentários em 11 tabelas. Os detalhes vêm em lotes de 400 tarefas e a gravação é um único comando de INSERT, UPDATE e DELETE.',
+            'Tabela de controle com status, registros recebidos, registros alterados e mensagem de erro de cada rota. Ela alimenta a barra de progresso e a lista de detalhes do painel.',
+            'Tabelas auxiliares com CTE e UPSERT, como o status de processamento de cada centro de custo, para que as integrações seguintes não reprocessem o que já foi lido.',
+            'Testei mudanças de schema localmente com PGlite antes de aplicar. Também recriei uma tabela de produção com backup e restore, conferindo o resultado contra o snapshot.',
+            'Escrevi a documentação técnica de cada workflow, com arquitetura, payloads, nós e guia de debug, num site em Docusaurus.'
+          ],
+          result: 'Os dados das quatro fontes passaram a ficar num só banco, atualizados sozinhos a cada 30 minutos em dias úteis, com cada rodada auditável rota a rota. Quando uma rota falha, o painel mostra qual foi e por quê, e dá para disparar uma nova rodada só com os últimos 3 meses.'
+        },
+        {
+          title: 'Plataforma de análise estatística e visualização de dados em R Shiny',
+          summary: 'Um aplicativo web completo para analisar dados sem programar. O usuário envia uma planilha e tem 16 tipos de gráfico interativo em 2D e 3D, a checagem dos pressupostos e 14 testes de hipótese, cada um com a interpretação do resultado escrita automaticamente. Desenvolvi sozinho todo o código, em três versões, até a publicação na web.',
+          stats: [
+            { value: '16', label: 'tipos de gráfico interativo, em 2D, 3D e mesh' },
+            { value: '14', label: 'testes de hipótese com interpretação automática' },
+            { value: '81 páginas', label: 'de manual do usuário' }
+          ],
+          problem: 'Pesquisadores e laboratórios de metrologia precisavam visualizar medições e comparar grupos com rigor estatístico, mas dependiam de programar em R ou de ferramentas caras e pouco flexíveis. Escolher o teste certo, checar os pressupostos e interpretar o p-valor também exigia um conhecimento que nem todo usuário tinha.',
+          solution: 'Um aplicativo em R Shiny organizado em três áreas, gráficos básicos, avaliação dos dados e testes de hipótese, além de superfícies 3D em mesh. Os dados entram por arquivo Excel, por uma planilha editável na própria tela ou por conjuntos de exemplo. O app checa os pressupostos, calcula o teste escolhido sem precisar de botões e explica o resultado em texto. A arquitetura é modular: uma função por tela, layouts genéricos reutilizados e as funções de gráfico separadas da interface.',
+          role: [
+            'Desenvolvi sozinho todo o código, em cerca de 100 commits e três versões: um protótipo, uma reescrita completa com arquitetura modular e uma versão final com layouts genéricos, interface própria e tratamento de erros.',
+            'Gráficos interativos com plotly. Em 2D: histograma (inclusive acumulado), densidade, ridges, box plot, violino, beeswarm, pontos, gráfico de erro (desvio padrão, erro padrão ou intervalo de confiança), linhas e vários gráficos lado a lado. Em 3D: histograma, densidade, pontos, beeswarm e barras, além de superfícies em mesh montadas a partir de planilhas com várias abas. Todos com controle de título, eixos, legenda e cores, e download em PNG.',
+            'Avaliação dos dados: normalidade com Shapiro-Wilk, Kolmogorov-Smirnov, QQ plot, assimetria e curtose; homogeneidade das variâncias com Levene, Bartlett, Fligner-Killeen e teste F; transformações para a normalidade; esfericidade de Mauchly; e identificação e remoção de outliers.',
+            'Testes de hipótese: t de uma amostra, independente e pareado; Wilcoxon nas mesmas três formas; teste do sinal; ANOVA de um fator com post hoc de Tukey, de medidas repetidas e mista; ANCOVA com médias ajustadas; MANOVA com M de Box; Kruskal-Wallis com post hoc de Dunn; e Friedman. Cada teste traz tamanho de efeito (d de Cohen, r de Wilcoxon, eta²) e a interpretação automática do p-valor.',
+            'Entrada de dados por Excel, por uma planilha editável que descarta sozinha linhas e colunas vazias, ou por 8 conjuntos de exemplo. Configurações globais de nível de significância, arredondamento e cores dos gráficos.',
+            'Experiência de uso: indicador de carregamento em todas as telas, alertas de erro claros, cálculo automático, tutorial dentro do app e navegação por menus numerados.',
+            'Escrevi o manual do usuário, com 81 páginas, 122 imagens e diagramas de cada fluxo, em coautoria com um pesquisador.',
+            'Publiquei o app na web pelo shinyapps.io.'
+          ],
+          result: 'Uma ferramenta que leva o usuário da planilha ao resultado estatístico já interpretado, reunindo mais de 30 bibliotecas de R numa interface única. O app foi publicado na web e documentado de ponta a ponta, inclusive para quem nunca programou.'
+        },
+        {
+          title: 'Extensão de Chrome que coleta dados de um ERP e alimenta o n8n',
+          summary: 'Uma extensão Manifest V3 em React e TypeScript que lê relatórios do ERP com a sessão do usuário, envia tudo ao n8n e acompanha cada sincronização num painel lateral. Deixei a extensão estável em produção, criei a suíte de testes e montei a esteira de CI/CD com releases automáticas.',
+          problem: 'Parte dos dados do ERP, como os relatórios de centro de custo, as notas fiscais e os dados de funcionários, só existe nas telas do sistema, sem API. A versão anterior dependia de um servidor intermediário em Flask e não tinha testes. Em uso real, ela travava o servidor do n8n, rodava serviços em duplicidade e marcava como concluídas cargas que tinham falhado.',
+          solution: 'A extensão passou a falar direto com o roteador do n8n, sem o servidor intermediário. Ela lê páginas, JSONs internos e a API REST do ERP com o cookie de login, decodifica ISO-8859-1 e envia os dados em lotes, sempre com token. O painel lateral mostra o andamento de cada serviço, a data da última execução e o motivo de cada falha. Uma suíte de testes offline e uma esteira no GitHub Actions validam cada versão.',
+          role: [
+            'Serviços do painel: relatório de centro de custo, despesas recorrentes, funcionários com benefícios e dependentes, notas fiscais de venda e de serviço, sincronização do Planner e o card de população de APIs. Esse card tem barra de progresso, rotas com falha, detalhes por rota e um botão para encerrar uma rodada travada.',
+            'Relatório de centro de custo como um worker guiado pelo servidor: o n8n entrega a próxima URL, a extensão busca e devolve os dados, com pausa entre chamadas e parada após 3 falhas seguidas.',
+            'Robustez em produção: o polling foi de 3 para 15 segundos quando ocioso, sem requisições sobrepostas, o que acabou com o travamento do banco do n8n. Uma trava exclusiva com Web Locks impede execuções duplicadas, resposta vazia do n8n passou a contar como falha, os acentos foram corrigidos com ISO-8859-1 e a extensão passou a ler o novo paginador do ERP.',
+            'Testes: 23 suítes e cerca de 190 testes com Vitest, todos offline, com uma rede falsa que reprova qualquer chamada não simulada, APIs do Chrome em memória e timers falsos.',
+            'CI/CD no GitHub Actions: PR automático de fix e feature para develop e de develop para main, type check, cobertura mínima de 80%, build do pacote e GitHub Release no merge, resumo detalhado de cada job e aviso no Microsoft Teams.',
+            'Re-run só dos jobs que falharam, testes pulados quando nada da extensão mudou, Dependabot mensal em grupos seguros e a versão lida de uma única fonte, o package.json.',
+            'README, um AGENTS.md com regras para agentes de IA e a documentação técnica de cada serviço.'
+          ],
+          result: 'Duas versões publicadas pela esteira automática e uma terceira pronta. A extensão ficou estável em produção: sem travar o servidor, sem execuções duplicadas e sem cargas falsamente concluídas. Toda mudança passa pelos testes e pela cobertura mínima antes de virar release.'
+        },
+        {
+          title: 'lc: agente de código do LibreChat no terminal',
+          summary: 'Uma CLI em TypeScript que liga o terminal a um agente do LibreChat. O agente decide o que fazer e as ferramentas rodam na máquina do desenvolvedor, com aprovação de cada escrita e de cada comando, e qualquer tarefa pode ser desfeita com git.',
+          problem: 'Pela API de agentes do LibreChat, as ferramentas do servidor que pedem aprovação são bloqueadas, sem pausa para um humano. Isso impedia um agente de código seguro: ou ele não fazia nada, ou fazia tudo sem confirmação.',
+          solution: 'As ferramentas passaram para o cliente. A CLI conversa com o agente pela Responses API em streaming (SSE), executa localmente cada chamada de ferramenta e devolve o resultado. A leitura roda livre; a escrita mostra o diff e os comandos mostram a linha antes de rodar. O usuário aprova, nega ou libera aquele tipo de ação até o fim da sessão.',
+          role: [
+            'Loop do agente com limite de passos, parser de SSE no padrão Open Responses e os modos interativo, execução direta, continuação da última conversa e trace do stream bruto para diagnóstico.',
+            'Ferramentas de leitura (listar, ler, grep, glob, git status e git diff) e de escrita (edição por trecho exato, escrita de arquivo e execução de comandos).',
+            'Undo com git: antes da primeira escrita de cada tarefa, um commit solto guarda o estado da pasta sem tocar no branch, no índice nem no stash. O próprio undo pode ser desfeito.',
+            'Sandbox: caminhos presos à raiz do projeto, inclusive por symlink; .env, chaves e credenciais bloqueados; uma lista de comandos destrutivos que nunca rodam, como rm -rf, git push --force e curl | sh; e comandos executados sem as variáveis de ambiente que guardam chaves e tokens.',
+            '23 testes com Vitest cobrindo o parser de SSE, as ferramentas, o sandbox, a lista de comandos bloqueados, o undo e o loop contra um servidor simulado.'
+          ],
+          result: 'Um agente de código que trabalha no repositório do desenvolvedor, com aprovação humana e desfazer seguro, sem depender de ferramentas no servidor. São cerca de 1.560 linhas de TypeScript.'
         }
       ],
       code: 'Código',
@@ -409,9 +494,9 @@ const LANGUAGES = {
       eyebrow: '// about me',
       title: 'Who I am',
       text: [
-        `I'm a <b>Software Engineer</b> at <b>Rede</b> (Itaú Unibanco), building full-stack <b>Salesforce</b> solutions and <b>AWS</b> microservices with <b>Go</b> and <b>Python</b>.`,
-        'I started in data: <b>credit risk</b> modeling at Itaú BBA and a <b>machine learning</b> application at Inmetro. That analytical foundation still shapes how I work: data-driven decisions, testable code and a focus on business outcomes.',
-        'At Rede, I joined as a Salesforce developer intern and was hired full-time as an engineer, working today from CRM to the cloud.'
+        `I'm a <b>Software Engineer</b> at <b>Rede</b>, the payments company of <b>Itaú Unibanco</b>. I work on the journey that onboards new merchants, from screens and business rules in <b>Salesforce</b> to the <b>Go</b> APIs on <b>AWS</b> that connect the CRM to the bank's systems.`,
+        `I came to engineering through data. While studying Information Systems at <b>USP</b>, I single-handedly built a full statistical analysis app in <b>R Shiny</b> at Inmetro, and at Itaú BBA I worked with <b>credit risk</b> models. I joined Rede as a Salesforce intern, was hired as an engineer, and today I lead entire workstreams, such as moving the onboarding integrations to the bank's new API governance.`,
+        'That path left me with a way of working: understand the problem deeply before writing code, measure the result and leave everything documented for whoever comes next. I also like building on my own: automations and data pipelines with <b>n8n</b>, and developer tools powered by <b>generative AI</b>.'
       ],
       facts: [
         { icon: 'fa-solid fa-location-dot', label: 'Location', value: 'São Paulo, Brazil' },
@@ -537,7 +622,7 @@ const LANGUAGES = {
     projects: {
       eyebrow: '// projects',
       title: 'Projects',
-      sub: 'What I built at Rede, plus personal and academic open-source projects on GitHub.',
+      sub: 'What I built at Rede, plus my personal and academic projects.',
       workLabel: 'At Rede',
       personalLabel: 'Personal and academic',
       roleLabel: 'My role',
@@ -603,6 +688,83 @@ const LANGUAGES = {
             'The SDK was written by teammates.'
           ],
           result: '3rd place. The project was taken forward for evaluation.'
+        }
+      ],
+      personalWork: [
+        {
+          title: 'Data platform on n8n: ERP, time tracking, tickets and tasks in one database',
+          summary: 'I built an integration platform on n8n that brings data from an ERP, Clockify, GLPI and Microsoft Planner into one PostgreSQL database. An orchestrator schedules the loads, each source has its own ETL sub-workflow, and every run is logged route by route, ready for reports and a monitoring panel.',
+          stats: [
+            { value: '4', label: 'sources in one database: ERP, time, tickets and tasks' },
+            { value: '30 min', label: 'between automatic syncs' },
+            { value: '6 years', label: 'of time-tracking history loaded' }
+          ],
+          problem: 'Financial data, hours worked, IT tickets and tasks were spread across four systems, with no single place to cross them. Each API had its own rules: pagination, volume limits, session-based authentication, years of history. And there was no way to tell whether a load had run in full, failed halfway or saved only part of the data.',
+          solution: 'An orchestrator workflow runs every 30 minutes on business days and calls one sub-workflow per source, either in full mode or for the last 3 months only. Each sub-workflow marks its route as pending, pages through the API, flattens the JSON into columns, builds a dynamic UPSERT and writes only what changed, logging how many records it received and changed in a control table. A single webhook router, with a token and a 404 fallback, handles outside calls and answers 202 on long routes, which keep running in the background.',
+          role: [
+            'Designed the orchestration: cron scheduling, a full mode and a last-3-months mode, and a lock that prevents two runs at the same time.',
+            'ERP: 15 routes, including orders, customers, payables and receivables, bank statements, cost centers, invoices, purchase and service orders, products and categories. Pages of 250 records, a filter by modification date and an UPSERT that only touches new or changed rows.',
+            'Clockify: users, projects, clients and tags, plus the detailed time report with 6 years of history, split into 2-month chunks and paged at 1,000 records. Later I extended it to tasks, user groups, attendance and hourly rates, with safe removal of entries deleted at the source.',
+            'GLPI: a session handshake (initSession) before the queries, and normalization of responses that come in different shapes.',
+            'Microsoft Planner and Teams through Microsoft Graph, with Entra ID client credentials: users, licenses, groups, members, channels, plans, buckets, tasks, assignees, checklists and comments across 11 tables. Details are fetched in batches of 400 tasks and saved in a single INSERT, UPDATE and DELETE statement.',
+            'A control table with the status, records received, records changed and error message of each route. It feeds the progress bar and the details list in the panel.',
+            'Auxiliary tables built with CTEs and UPSERT, such as the processing status of each cost center, so later integrations do not reprocess what was already read.',
+            'Tested schema changes locally with PGlite before applying them. I also rebuilt a production table with backup and restore, checking the result against the snapshot.',
+            'Wrote the technical documentation for every workflow, with architecture, payloads, nodes and a debugging guide, on a Docusaurus site.'
+          ],
+          result: 'Data from all four sources now lives in one database, refreshed on its own every 30 minutes on business days, with every run auditable route by route. When a route fails, the panel shows which one and why, and a new run can be started for the last 3 months only.'
+        },
+        {
+          title: 'Statistical analysis and data visualization platform in R Shiny',
+          summary: 'A full web app for analyzing data without writing code. The user uploads a spreadsheet and gets 16 kinds of interactive 2D and 3D charts, assumption checks and 14 hypothesis tests, each with an automatically written interpretation of the result. I wrote all of the code myself, across three versions, up to its release on the web.',
+          stats: [
+            { value: '16', label: 'interactive chart types, in 2D, 3D and mesh' },
+            { value: '14', label: 'hypothesis tests with automatic interpretation' },
+            { value: '81 pages', label: 'of user manual' }
+          ],
+          problem: 'Metrology researchers and labs needed to visualize measurements and compare groups with statistical rigor, but relied on coding in R or on expensive, rigid tools. Picking the right test, checking its assumptions and reading the p-value also required knowledge that not every user had.',
+          solution: 'An R Shiny app organized into three areas, basic charts, data assessment and hypothesis tests, plus 3D mesh surfaces. Data comes in from an Excel file, from an editable spreadsheet on the screen itself or from sample datasets. The app checks the assumptions, runs the chosen test with no buttons to press and explains the result in plain text. The architecture is modular: one function per screen, reusable generic layouts and chart functions kept apart from the interface.',
+          role: [
+            'Wrote all of the code myself, in about 100 commits and three versions: a prototype, a full rewrite with a modular architecture and a final version with generic layouts, its own styling and error handling.',
+            'Interactive charts with plotly. In 2D: histogram (cumulative included), density, ridges, box plot, violin, beeswarm, dot plot, error chart (standard deviation, standard error or confidence interval), line chart and several charts side by side. In 3D: histogram, density, scatter, beeswarm and bar charts, plus mesh surfaces built from multi-sheet spreadsheets. All with control over title, axes, legend and colors, and PNG download.',
+            'Data assessment: normality with Shapiro-Wilk, Kolmogorov-Smirnov, QQ plots, skewness and kurtosis; homogeneity of variances with Levene, Bartlett, Fligner-Killeen and the F test; transformations toward normality; Mauchly\'s sphericity test; and outlier detection and removal.',
+            'Hypothesis tests: one-sample, independent and paired t tests; Wilcoxon in the same three forms; the sign test; one-way ANOVA with Tukey post hoc, repeated measures and mixed ANOVA; ANCOVA with adjusted means; MANOVA with Box\'s M; Kruskal-Wallis with Dunn post hoc; and Friedman. Each test reports effect size (Cohen\'s d, Wilcoxon r, eta squared) and an automatic reading of the p-value.',
+            'Data input from Excel, from an editable spreadsheet that drops empty rows and columns on its own, or from 8 sample datasets. Global settings for significance level, rounding and chart colors.',
+            'User experience: loading indicators on every screen, clear error alerts, automatic calculation, an in-app tutorial and numbered menus.',
+            'Wrote the user manual, 81 pages with 122 images and diagrams of every flow, co-authored with a researcher.',
+            'Published the app on the web through shinyapps.io.'
+          ],
+          result: 'A tool that takes the user from a spreadsheet to an already interpreted statistical result, bringing more than 30 R libraries together in a single interface. The app was published on the web and documented end to end, including for people who have never coded.'
+        },
+        {
+          title: 'Chrome extension that collects ERP data and feeds n8n',
+          summary: 'A Manifest V3 extension in React and TypeScript that reads ERP reports with the user\'s session, sends everything to n8n and tracks each sync in a side panel. I made it stable in production, wrote its test suite and built the CI/CD pipeline with automatic releases.',
+          problem: 'Part of the ERP data, such as cost center reports, invoices and employee records, only exists on the system\'s screens, with no API. The previous version depended on an intermediate Flask server and had no tests. In real use it locked up the n8n server, ran services twice and marked failed loads as done.',
+          solution: 'The extension now talks straight to the n8n router, with no intermediate server. It reads pages, internal JSON and the ERP REST API with the login cookie, decodes ISO-8859-1 and sends data in batches, always with a token. The side panel shows each service\'s progress, its last run and the reason for every failure. An offline test suite and a GitHub Actions pipeline validate every version.',
+          role: [
+            'Panel services: cost center report, recurring expenses, employees with benefits and dependents, sales and service invoices, Planner sync and the API population card. That card has a progress bar, failed routes, per-route details and a button to end a stuck run.',
+            'Cost center report as a server-driven worker: n8n hands out the next URL, the extension fetches it and sends the data back, pausing between calls and stopping after 3 failures in a row.',
+            'Production hardening: polling went from 3 to 15 seconds when idle, with no overlapping requests, which ended the n8n database lockups. An exclusive Web Locks lock prevents duplicate runs, empty n8n responses now count as failures, accents were fixed with ISO-8859-1, and the extension reads the ERP\'s new pager.',
+            'Tests: 23 suites and about 190 tests with Vitest, all offline, with a fake network that fails any unmocked call, in-memory Chrome APIs and fake timers.',
+            'CI/CD on GitHub Actions: automatic PRs from fix and feature branches to develop and from develop to main, type checking, an 80% coverage gate, package build and GitHub Release on merge, a detailed summary of every job and a Microsoft Teams notice.',
+            'Re-running only the failed jobs, skipping tests when nothing in the extension changed, monthly Dependabot updates in safe groups, and a single source for the version number, package.json.',
+            'README, an AGENTS.md with rules for AI agents, and technical documentation for every service.'
+          ],
+          result: 'Two versions shipped through the automated pipeline and a third one ready. The extension became stable in production: no more server lockups, duplicate runs or loads falsely marked as done. Every change goes through the tests and the coverage gate before becoming a release.'
+        },
+        {
+          title: 'lc: a LibreChat coding agent in the terminal',
+          summary: 'A TypeScript CLI that connects the terminal to a LibreChat agent. The agent decides what to do and the tools run on the developer\'s machine, with approval for every write and every command, and any task can be undone with git.',
+          problem: 'Through LibreChat\'s agents API, server tools that need approval are blocked, with no pause for a human. That ruled out a safe coding agent: it either did nothing or did everything without confirmation.',
+          solution: 'The tools moved to the client. The CLI talks to the agent through the streaming Responses API (SSE), runs each tool call locally and sends back the result. Reads run freely; writes show the diff and commands show the line before running. The user approves, denies or allows that kind of action for the rest of the session.',
+          role: [
+            'Agent loop with a step limit, an SSE parser following the Open Responses format, and interactive, one-shot, continue-last-conversation and raw-stream trace modes.',
+            'Read tools (list, read, grep, glob, git status and git diff) and write tools (exact-match edits, file writes and command execution).',
+            'Undo with git: before the first write of each task, a detached commit stores the folder\'s state without touching the branch, the index or the stash. The undo itself can be undone.',
+            'Sandbox: paths locked to the project root, symlinks included; .env files, keys and credentials blocked; a list of destructive commands that never run, such as rm -rf, git push --force and curl | sh; and commands run without the environment variables that hold keys and tokens.',
+            '23 Vitest tests covering the SSE parser, the tools, the sandbox, the blocked commands list, undo and the loop against a mock server.'
+          ],
+          result: 'A coding agent that works in the developer\'s repository, with human approval and safe undo, without relying on server tools. About 1,560 lines of TypeScript.'
         }
       ],
       code: 'Code',

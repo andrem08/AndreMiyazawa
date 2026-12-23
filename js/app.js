@@ -135,8 +135,10 @@
   function renderProjects() {
     const p = t().projects;
     const e = t().experience;
-    $('#work-grid').innerHTML = WORK_PROJECTS.map((proj, i) => {
-      const w = p.work[i];
+    // Cards com detalhes: projetos na Rede e projetos pessoais usam o mesmo formato
+    const detailCards = (metas, texts, key) => metas.map((proj, i) => {
+      const w = texts[i];
+      const id = `work-details-${key}-${i}`;
       return `
       <article class="card project-card work-card${proj.featured ? ' work-featured' : ''} reveal" style="--delay:${(i % 3) * 0.08}s">
         <div class="project-top">
@@ -145,17 +147,18 @@
         <h3>${w.title}</h3>
         <p>${w.summary}</p>
         ${w.stats ? `<div class="work-stats">${w.stats.map(s => `<div><strong class="gradient-text">${s.value}</strong><span>${s.label}</span></div>`).join('')}</div>` : ''}
-        <div class="work-details" id="work-details-${i}" hidden>
+        <div class="work-details" id="${id}" hidden>
           <p class="project-detail"><strong>${p.problemLabel}</strong>${w.problem}</p>
           <p class="project-detail"><strong>${p.solutionLabel}</strong>${w.solution}</p>
           <div class="project-detail"><strong>${p.roleLabel}</strong><ul>${w.role.map(r => `<li>${r}</li>`).join('')}</ul></div>
           <p class="project-detail project-result"><strong>${p.resultLabel}</strong>${w.result}</p>
         </div>
         <div class="chips">${proj.tags.map(s => `<span class="chip">${s}</span>`).join('')}</div>
-        <button class="read-more work-toggle" type="button" aria-expanded="false" aria-controls="work-details-${i}"><span>${e.readMore}</span><i class="fa-solid fa-chevron-down"></i></button>
+        <button class="read-more work-toggle" type="button" aria-expanded="false" aria-controls="${id}"><span>${e.readMore}</span><i class="fa-solid fa-chevron-down"></i></button>
       </article>`;
     }).join('');
-    $('#projects-grid').innerHTML = PROJECTS.map((proj, i) => `
+    $('#work-grid').innerHTML = detailCards(WORK_PROJECTS, p.work, 'rede');
+    $('#projects-grid').innerHTML = detailCards(PERSONAL_WORK, p.personalWork, 'pessoal') + PROJECTS.map((proj, i) => `
       <a class="card project-card reveal" style="--delay:${(i % 3) * 0.08}s" href="https://github.com/andrem08/${proj.repo}" target="_blank" rel="noopener">
         <div class="project-top">
           <span class="skill-icon"><i class="${proj.icon}"></i></span>
@@ -349,9 +352,9 @@
       btn.querySelector('span').textContent = open ? t().experience.readLess : t().experience.readMore;
     });
 
-    // Cards de projetos profissionais: "ver detalhes" abre um card por vez;
+    // Cards com detalhes (Rede e pessoais): "ver detalhes" abre um card por vez;
     // com o card aberto, um toque deliberado nele fecha.
-    const workGrid = $('#work-grid');
+    const workGrids = [$('#work-grid'), $('#projects-grid')];
     const scrollOpts = { block: 'nearest', behavior: reduceMotion ? 'auto' : 'smooth' };
 
     function setWorkOpen(card, open) {
@@ -367,10 +370,10 @@
     // Rolagem e pinça disparam pointercancel (navegador assume o gesto) ou movem o ponteiro.
     const activePointers = new Set();
     let tap = null;
-    workGrid.addEventListener('pointerdown', e => {
+    workGrids.forEach(grid => grid.addEventListener('pointerdown', e => {
       activePointers.add(e.pointerId);
       tap = activePointers.size === 1 && e.isPrimary ? { x: e.clientX, y: e.clientY, t: performance.now() } : null;
-    });
+    }));
     window.addEventListener('pointermove', e => {
       if (tap && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) > 10) tap = null;
     }, { passive: true });
@@ -383,12 +386,12 @@
       activePointers.delete(e.pointerId);
     });
 
-    workGrid.addEventListener('click', e => {
+    workGrids.forEach(grid => grid.addEventListener('click', e => {
       const btn = e.target.closest('.work-toggle');
       if (btn) {
         const card = btn.closest('.work-card');
         const open = !card.classList.contains('open');
-        if (open) $$('.work-card.open', workGrid).forEach(c => c !== card && setWorkOpen(c, false));
+        if (open) $$('.work-card.open').forEach(c => c !== card && setWorkOpen(c, false));
         setWorkOpen(card, open);
         card.scrollIntoView(scrollOpts);
         tap = null;
@@ -403,7 +406,7 @@
       if (!deliberate) return;
       setWorkOpen(card, false);
       card.scrollIntoView(scrollOpts);
-    });
+    }));
 
     $('.copy-email').addEventListener('click', async e => {
       const email = e.currentTarget.dataset.email;
