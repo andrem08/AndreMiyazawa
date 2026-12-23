@@ -134,6 +134,7 @@
 
   function renderProjects() {
     const p = t().projects;
+    const e = t().experience;
     $('#work-grid').innerHTML = WORK_PROJECTS.map((proj, i) => {
       const w = p.work[i];
       return `
@@ -142,10 +143,15 @@
           <span class="skill-icon"><i class="${proj.icon}"></i></span>
         </div>
         <h3>${w.title}</h3>
-        <p>${w.desc}</p>
-        <p class="project-detail"><strong>${p.roleLabel}</strong>${w.role}</p>
-        <p class="project-detail project-result"><strong>${p.resultLabel}</strong>${w.result}</p>
+        <p>${w.summary}</p>
+        <div class="work-details" id="work-details-${i}" hidden>
+          <p class="project-detail"><strong>${p.problemLabel}</strong>${w.problem}</p>
+          <p class="project-detail"><strong>${p.solutionLabel}</strong>${w.solution}</p>
+          <div class="project-detail"><strong>${p.roleLabel}</strong><ul>${w.role.map(r => `<li>${r}</li>`).join('')}</ul></div>
+          <p class="project-detail project-result"><strong>${p.resultLabel}</strong>${w.result}</p>
+        </div>
         <div class="chips">${proj.tags.map(s => `<span class="chip">${s}</span>`).join('')}</div>
+        <button class="read-more work-toggle" type="button" aria-expanded="false" aria-controls="work-details-${i}"><span>${e.readMore}</span><i class="fa-solid fa-chevron-down"></i></button>
       </article>`;
     }).join('');
     $('#projects-grid').innerHTML = PROJECTS.map((proj, i) => `
@@ -342,6 +348,19 @@
       btn.querySelector('span').textContent = open ? t().experience.readLess : t().experience.readMore;
     });
 
+    // Delegação: "ver detalhes" nos cards de projetos profissionais
+    $('#work-grid').addEventListener('click', e => {
+      const btn = e.target.closest('.work-toggle');
+      if (!btn) return;
+      const details = $(`#${btn.getAttribute('aria-controls')}`);
+      const open = details.hidden;
+      details.hidden = !open;
+      btn.closest('.work-card').classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', String(open));
+      btn.querySelector('span').textContent = open ? t().experience.readLess : t().experience.readMore;
+      if (open) btn.closest('.work-card').scrollIntoView({ block: 'nearest', behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
+
     $('.copy-email').addEventListener('click', async e => {
       const email = e.currentTarget.dataset.email;
       try {
@@ -392,6 +411,7 @@
     window.addEventListener('beforeprint', () => {
       $('#more-wrap').classList.add('open');
       $$('.timeline-card').forEach(c => c.classList.add('expanded'));
+      $$('.work-details').forEach(d => (d.hidden = false));
       $$('.reveal').forEach(el => el.classList.add('visible'));
     });
   }

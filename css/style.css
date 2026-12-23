@@ -1036,9 +1036,65 @@ button {
   color: var(--text);
 }
 
+#work-grid {
+  grid-auto-flow: dense;
+}
+
+/* Card aberto ocupa a linha inteira, com os detalhes em duas colunas */
+.work-card.open {
+  grid-column: 1 / -1;
+}
+
+.work-details {
+  margin: 4px 0 6px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border);
+}
+
+.work-card.open .work-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 36px;
+}
+
+.work-card.open .work-details > :nth-child(3) {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+.work-card.open .work-details > :nth-child(4) {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 900px) {
+  .work-card.open .work-details {
+    display: block;
+  }
+}
+
+.work-details ul {
+  margin: 4px 0 12px;
+  padding-left: 18px;
+  font-size: 0.93rem;
+  color: var(--text-muted);
+}
+
+.work-details li {
+  margin-bottom: 4px;
+}
+
 .work-card .chips {
   margin-top: auto;
   padding-top: 6px;
+}
+
+.work-toggle {
+  align-self: flex-start;
+  margin-top: 14px;
+}
+
+.work-card.open .work-toggle i {
+  transform: rotate(180deg);
 }
 
 .project-card:hover .skill-icon {
