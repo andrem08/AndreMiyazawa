@@ -62,7 +62,7 @@ const WORK_PROJECTS = [
 // Projetos pessoais com detalhes (textos em LANGUAGES[lang].projects.personalWork, mesma ordem)
 const PERSONAL_WORK = [
   { icon: 'fa-solid fa-diagram-project', featured: true, tags: ['n8n', 'PostgreSQL', 'ETL', 'REST APIs', 'Microsoft Graph', 'Docusaurus'] },
-  { icon: 'fa-solid fa-chart-line', featured: true, tags: ['R', 'Shiny', 'plotly', 'rstatix', 'ANOVA / MANOVA', 'shinyapps.io'] },
+  { icon: 'fa-solid fa-chart-line', tags: ['R', 'Shiny', 'plotly', 'rstatix', 'ANOVA / MANOVA', 'shinyapps.io'] },
   { icon: 'fa-brands fa-chrome', tags: ['TypeScript', 'React', 'Chrome Extension', 'Vitest', 'GitHub Actions', 'n8n'] },
   { icon: 'fa-solid fa-terminal', tags: ['TypeScript', 'Node.js', 'LibreChat', 'SSE', 'Git', 'Vitest'] }
 ];
@@ -356,7 +356,7 @@ const LANGUAGES = {
         },
         {
           title: 'Plataforma de análise estatística e visualização de dados em R Shiny',
-          summary: 'Um aplicativo web completo para analisar dados sem programar. O usuário envia uma planilha e tem 16 tipos de gráfico interativo em 2D e 3D, a checagem dos pressupostos e 14 testes de hipótese, cada um com a interpretação do resultado escrita automaticamente. Desenvolvi sozinho todo o código, em três versões, até a publicação na web.',
+          summary: 'Aplicativo web para analisar dados sem programar: 16 tipos de gráfico interativo em 2D e 3D e 14 testes de hipótese com interpretação automática. Desenvolvi sozinho todo o código.',
           stats: [
             { value: '16', label: 'tipos de gráfico interativo, em 2D, 3D e mesh' },
             { value: '14', label: 'testes de hipótese com interpretação automática' },
@@ -378,7 +378,7 @@ const LANGUAGES = {
         },
         {
           title: 'Extensão de Chrome que coleta dados de um ERP e alimenta o n8n',
-          summary: 'Uma extensão Manifest V3 em React e TypeScript que lê relatórios do ERP com a sessão do usuário, envia tudo ao n8n e acompanha cada sincronização num painel lateral. Deixei a extensão estável em produção, criei a suíte de testes e montei a esteira de CI/CD com releases automáticas.',
+          summary: 'Extensão em React e TypeScript que coleta dados de um ERP e envia ao n8n. Deixei a extensão estável em produção, com testes offline e CI/CD com releases automáticas.',
           problem: 'Parte dos dados do ERP, como os relatórios de centro de custo, as notas fiscais e os dados de funcionários, só existe nas telas do sistema, sem API. A versão anterior dependia de um servidor intermediário em Flask e não tinha testes. Em uso real, ela travava o servidor do n8n, rodava serviços em duplicidade e marcava como concluídas cargas que tinham falhado.',
           solution: 'A extensão passou a falar direto com o roteador do n8n, sem o servidor intermediário. Ela lê páginas, JSONs internos e a API REST do ERP com o cookie de login, decodifica ISO-8859-1 e envia os dados em lotes, sempre com token. O painel lateral mostra o andamento de cada serviço, a data da última execução e o motivo de cada falha. Uma suíte de testes offline e uma esteira no GitHub Actions validam cada versão.',
           role: [
@@ -394,7 +394,7 @@ const LANGUAGES = {
         },
         {
           title: 'lc: agente de código do LibreChat no terminal',
-          summary: 'Uma CLI em TypeScript que liga o terminal a um agente do LibreChat. O agente decide o que fazer e as ferramentas rodam na máquina do desenvolvedor, com aprovação de cada escrita e de cada comando, e qualquer tarefa pode ser desfeita com git.',
+          summary: 'CLI em TypeScript que liga o terminal a um agente do LibreChat, com aprovação de cada escrita e de cada comando e desfazer com git.',
           problem: 'Pela API de agentes do LibreChat, as ferramentas do servidor que pedem aprovação são bloqueadas, sem pausa para um humano. Isso impedia um agente de código seguro: ou ele não fazia nada, ou fazia tudo sem confirmação.',
           solution: 'As ferramentas passaram para o cliente. A CLI conversa com o agente pela Responses API em streaming (SSE), executa localmente cada chamada de ferramenta e devolve o resultado. A leitura roda livre; a escrita mostra o diff e os comandos mostram a linha antes de rodar. O usuário aprova, nega ou libera aquele tipo de ação até o fim da sessão.',
           role: [
@@ -716,7 +716,7 @@ const LANGUAGES = {
         },
         {
           title: 'Statistical analysis and data visualization platform in R Shiny',
-          summary: 'A full web app for analyzing data without writing code. The user uploads a spreadsheet and gets 16 kinds of interactive 2D and 3D charts, assumption checks and 14 hypothesis tests, each with an automatically written interpretation of the result. I wrote all of the code myself, across three versions, up to its release on the web.',
+          summary: 'A web app for analyzing data without writing code: 16 kinds of interactive 2D and 3D charts and 14 hypothesis tests with automatic interpretation. I wrote all of the code myself.',
           stats: [
             { value: '16', label: 'interactive chart types, in 2D, 3D and mesh' },
             { value: '14', label: 'hypothesis tests with automatic interpretation' },
@@ -738,7 +738,7 @@ const LANGUAGES = {
         },
         {
           title: 'Chrome extension that collects ERP data and feeds n8n',
-          summary: 'A Manifest V3 extension in React and TypeScript that reads ERP reports with the user\'s session, sends everything to n8n and tracks each sync in a side panel. I made it stable in production, wrote its test suite and built the CI/CD pipeline with automatic releases.',
+          summary: 'A React and TypeScript extension that collects ERP data and sends it to n8n. I made it stable in production, with offline tests and CI/CD with automatic releases.',
           problem: 'Part of the ERP data, such as cost center reports, invoices and employee records, only exists on the system\'s screens, with no API. The previous version depended on an intermediate Flask server and had no tests. In real use it locked up the n8n server, ran services twice and marked failed loads as done.',
           solution: 'The extension now talks straight to the n8n router, with no intermediate server. It reads pages, internal JSON and the ERP REST API with the login cookie, decodes ISO-8859-1 and sends data in batches, always with a token. The side panel shows each service\'s progress, its last run and the reason for every failure. An offline test suite and a GitHub Actions pipeline validate every version.',
           role: [
@@ -754,7 +754,7 @@ const LANGUAGES = {
         },
         {
           title: 'lc: a LibreChat coding agent in the terminal',
-          summary: 'A TypeScript CLI that connects the terminal to a LibreChat agent. The agent decides what to do and the tools run on the developer\'s machine, with approval for every write and every command, and any task can be undone with git.',
+          summary: 'A TypeScript CLI that connects the terminal to a LibreChat agent, with approval for every write and every command and undo through git.',
           problem: 'Through LibreChat\'s agents API, server tools that need approval are blocked, with no pause for a human. That ruled out a safe coding agent: it either did nothing or did everything without confirmation.',
           solution: 'The tools moved to the client. The CLI talks to the agent through the streaming Responses API (SSE), runs each tool call locally and sends back the result. Reads run freely; writes show the diff and commands show the line before running. The user approves, denies or allows that kind of action for the rest of the session.',
           role: [

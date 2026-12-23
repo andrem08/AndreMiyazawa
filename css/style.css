@@ -1050,7 +1050,12 @@ button {
 }
 
 #projects-grid > .work-card {
-  grid-column: span 3;
+  grid-column: span 2;
+}
+
+/* Card pequeno fechado mostra só o resumo; os números aparecem ao abrir */
+.work-card:not(.work-featured):not(.open) .work-stats {
+  display: none;
 }
 
 #projects-grid > .work-featured,
