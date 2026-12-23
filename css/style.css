@@ -1430,8 +1430,10 @@ button {
   transition: opacity 0.3s ease;
 }
 
+/* Sem teto fixo: no celular o texto da Rede passa de 2000px.
+   A animação usa a altura real, definida no JS. */
 .timeline-card.expanded .timeline-desc {
-  max-height: 2000px;
+  max-height: none;
 }
 
 .timeline-card.expanded .timeline-desc::after {
