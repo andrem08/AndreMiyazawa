@@ -74,7 +74,7 @@ const EXPERIENCE_META = {
   rede: {
     logo: 'www/redecard-logo.jpeg',
     company: 'Rede',
-    tools: ['Apex', 'LWC', 'Flow', 'SOQL', 'Aura', 'REST / SOAP', 'SFDX', 'Go', 'Python', 'AWS Lambda', 'S3', 'EC2', 'RDS', 'DynamoDB', 'CloudWatch', 'Docker', 'Kubernetes', 'Terraform', 'Datadog', 'Grafana']
+    tools: ['Apex', 'LWC', 'Flow', 'SOQL', 'Aura', 'REST / SOAP', 'SFDX', 'Go', 'Python', 'Node.js', 'Angular', 'API Gateway', 'EKS', 'Secrets Manager', 'AWS Lambda', 'S3', 'EC2', 'RDS', 'DynamoDB', 'CloudWatch', 'Docker', 'Kubernetes', 'Terraform', 'Datadog', 'Grafana']
   },
   itau: {
     logo: 'www/Itaú_Unibanco_logo.png',
@@ -148,16 +148,29 @@ const LANGUAGES = {
       lessBtn: 'Ocultar experiências anteriores',
       items: {
         rede: {
-          meta: 'Meios de pagamento · Grupo Itaú Unibanco',
+          meta: 'Meios de pagamento · Grupo Itaú Unibanco · <b>100+ entregas</b>',
           roles: [
             {
-              title: 'Engenheiro de Software Júnior',
-              date: 'Dez 2024 — atual',
+              title: 'Engenheiro de Software Júnior · Criação e Gestão de Negócios',
+              date: 'Jan 2026 — atual',
               current: true,
+              note: 'Novo time, mesma jornada de credenciamento de lojistas, agora junto com a abertura de conta PJ.',
               bullets: [
-                'Liderei a refatoração da <b>jornada de credenciamento de Máquinas Rede no Cockpit Rede</b>, reconstruindo telas e integrações de API com <b>Apex</b>, <b>LWC</b> e <b>Flow</b>, o que reduziu o tempo de formalização e melhorou a conversão de novos clientes.',
+                'Liderei a migração do credenciamento para a <b>nova governança de APIs</b> do banco, com <b>OAuth2</b>, <b>mTLS</b> e <b>API Gateway</b>: 27 integrações mapeadas, 14 migradas e piloto sem chamadas ao legado.',
+                'Desenvolvi a nova <b>formalização PJ</b> em <b>LWC</b>, <b>Apex</b> e <b>Flow</b>, integrada à abertura de conta PJ e ao serviço em <b>Go</b> que envia a proposta ao cadastro.',
+                'Desenvolvi o <b>microfrontend em Angular</b> e a <b>API em Go</b> de um resumo com <b>IA generativa</b> para gestores comerciais.',
+                'Assumi como ponto focal o <b>agrupamento de lojistas</b>: com o time, tratamos 7 de 9 problemas mapeados, e migrei a jornada para a nova API de grupo econômico.',
+                'Corrigi vulnerabilidades em serviços <b>Go</b> e <b>Node.js</b> e jobs <b>Python</b> na <b>AWS</b> (EKS, IAM, Secrets Manager, Glue): 3 serviços corrigidos, 1 aplicação desativada.'
+              ]
+            },
+            {
+              title: 'Engenheiro de Software Júnior · Jornada Comercial Rede',
+              date: 'Dez 2024 — Dez 2025',
+              bullets: [
+                'Liderei a refatoração da <b>jornada de credenciamento de Máquinas Rede</b> no CRM comercial, reconstruindo telas e integrações de API com <b>Apex</b>, <b>LWC</b> e <b>Flow</b>.',
                 'Desenvolvi um <b>painel de gestão tática em LWC</b> que centraliza dados de performance (visitas e agendamentos) em gráficos e tabelas, dando aos gestores visibilidade em tempo real das metas.',
-                'Desenvolvo <b>microserviços em AWS</b> com <b>Go</b> e <b>Python</b> para integrações e automação de processos de negócio.'
+                'Criei um <b>middleware em Go</b> entre o CRM e o gerenciador de terminais, exposto pelo <b>AWS API Gateway</b>, com <b>Secrets Manager</b> e deploy em <b>EKS</b>. Sigo mantendo o serviço.',
+                'Participei da remoção do <b>Salesforce CPQ</b>: substituí o acesso ao pacote por APIs de proposta nos fluxos de formalização e renegociação.'
               ]
             },
             {
@@ -352,16 +365,29 @@ const LANGUAGES = {
       lessBtn: 'Hide earlier experience',
       items: {
         rede: {
-          meta: 'Payments · Itaú Unibanco group',
+          meta: 'Payments · Itaú Unibanco group · <b>100+ deliveries</b>',
           roles: [
             {
-              title: 'Junior Software Engineer',
-              date: 'Dec 2024 — present',
+              title: 'Junior Software Engineer · Business Creation and Management',
+              date: 'Jan 2026 — present',
               current: true,
+              note: 'New team, same merchant onboarding journey, now together with business account opening.',
               bullets: [
-                'Led the refactoring of the <b>Rede card machine onboarding journey in Cockpit Rede</b>, rebuilding screens and API integrations with <b>Apex</b>, <b>LWC</b> and <b>Flow</b>, which reduced formalization time and improved new-client conversion.',
+                'Led the migration of onboarding to the bank\'s <b>new API governance</b>, with <b>OAuth2</b>, <b>mTLS</b> and <b>API Gateway</b>: 27 integrations mapped, 14 migrated and a pilot with no legacy calls.',
+                'Built the new <b>business onboarding formalization</b> in <b>LWC</b>, <b>Apex</b> and <b>Flow</b>, integrated with account opening and the <b>Go</b> service that sends the proposal to registration.',
+                'Built the <b>Angular micro-frontend</b> and the <b>Go API</b> of a <b>generative AI</b> summary for sales managers.',
+                'Took ownership of the <b>merchant grouping</b> journey: with the team we resolved 7 of 9 mapped issues, and I migrated it to the new economic-group API.',
+                'Fixed vulnerabilities in <b>Go</b> and <b>Node.js</b> services and <b>Python</b> jobs on <b>AWS</b> (EKS, IAM, Secrets Manager, Glue): 3 services fixed, 1 application retired.'
+              ]
+            },
+            {
+              title: 'Junior Software Engineer · Rede Sales Journey',
+              date: 'Dec 2024 — Dec 2025',
+              bullets: [
+                'Led the refactoring of the <b>Rede card machine onboarding journey</b> in the sales CRM, rebuilding screens and API integrations with <b>Apex</b>, <b>LWC</b> and <b>Flow</b>.',
                 'Built a <b>tactical management dashboard in LWC</b> that centralizes performance data (visits and appointments) in charts and tables, giving managers real-time visibility into goals.',
-                'Develop <b>AWS microservices</b> in <b>Go</b> and <b>Python</b> for integrations and business process automation.'
+                'Created a <b>Go middleware</b> between the CRM and the terminal management system, exposed through <b>AWS API Gateway</b>, with <b>Secrets Manager</b>, deployed on <b>EKS</b>. I still maintain it.',
+                'Took part in removing <b>Salesforce CPQ</b>: replaced package access with proposal APIs in the formalization and renegotiation flows.'
               ]
             },
             {

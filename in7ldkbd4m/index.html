@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <title>Histórias de trabalho — André Miyazawa</title>
+    <meta name="theme-color" content="#0d1117" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="../assets/LogoCoffeeWhite.ico" type="image/x-icon" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <style>
+        .doc { max-width: 820px; margin: 0 auto; padding: 48px 20px 80px; }
+        .doc-head { margin-bottom: 32px; }
+        .doc-head h1 { margin: 6px 0 8px; font-size: clamp(1.8rem, 4vw, 2.4rem); color: var(--heading); }
+        .doc-head p { margin: 0; color: var(--text-muted); }
+        .back { display: inline-flex; gap: 8px; align-items: center; margin-bottom: 28px; color: var(--text-muted); font-size: 0.9rem; }
+        .back:hover { color: var(--heading); }
+        .toc { margin: 0 0 32px; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+        .toc a { display: inline-block; padding: 4px 12px; border: 1px solid var(--border); border-radius: 999px; font-size: 0.85rem; color: var(--text-muted); }
+        .toc a:hover { color: var(--heading); border-color: var(--blue); }
+        .story { padding: 26px 26px 22px; margin-bottom: 22px; scroll-margin-top: 24px; }
+        .story h2 { margin: 0 0 16px; font-size: 1.25rem; color: var(--heading); }
+        .story p { margin: 0 0 12px; }
+        .story p:last-child { margin-bottom: 0; }
+        .story b.k { display: inline-block; min-width: 1.6em; font-family: "JetBrains Mono", ui-monospace, monospace; color: #9ecbff; }
+    </style>
+</head>
+<body>
+    <main class="doc">
+        <a class="back" href="../"><i class="fa-solid fa-arrow-left"></i>Portfólio</a>
+
+        <header class="doc-head">
+            <span class="eyebrow">// histórias</span>
+            <h1>Situações reais, no formato STAR</h1>
+            <p>Situação, tarefa, ação e resultado de alguns momentos do meu trabalho na Rede. Sistemas internos e dados do banco aparecem com nomes genéricos.</p>
+        </header>
+
+        <ul class="toc">
+            <li><a href="#apis">Governança de APIs</a></li>
+            <li><a href="#posmortem">Pós-mortem</a></li>
+            <li><a href="#cpq">Salesforce CPQ</a></li>
+            <li><a href="#agrupamento">Ponto focal</a></li>
+            <li><a href="#seguranca">Segurança</a></li>
+            <li><a href="#hackathon">Hackathon</a></li>
+            <li><a href="#middleware">Middleware em Go</a></li>
+        </ul>
+
+        <article class="card story" id="apis">
+            <h2>Migração para a nova governança de APIs</h2>
+            <p><b class="k">S</b> O banco passou a exigir que toda integração passasse por novos gateways, com autenticação forte, e marcou o desligamento do gateway legado. A frente de credenciamento do CRM não tinha um mapa das rotas que usava.</p>
+            <p><b class="k">T</b> Fiquei responsável pela frente de credenciamento: descobrir o que precisava migrar, migrar e provar que nada mais chamava o legado.</p>
+            <p><b class="k">A</b> Montei um inventário das 27 rotas por gateway, com a classe Apex que chamava cada uma e o equivalente novo. Classifiquei cada rota em migrar, dispensar ou pendente e alinhei com 4 times donos de APIs. Para um gateway em descontinuação, propus um serviço intermediário. Implementei as chamadas com STS, mTLS e headers de rastreabilidade e executei eu mesmo o piloto com operações reais. No rollout, investiguei chamadas residuais ao legado por perfil, fila e horário e ajustei permissões.</p>
+            <p><b class="k">R</b> 14 rotas migradas, 8 dispensadas e 5 pendentes. O piloto rodou 4 credenciamentos, 2 renegociações e 1 agrupamento sem nenhuma chamada ao legado.</p>
+        </article>
+
+        <article class="card story" id="posmortem">
+            <h2>Pós-mortem de um incidente no credenciamento</h2>
+            <p><b class="k">S</b> Um deploy feito na véspera sobrescreveu a configuração de uma rota do cadastro e o código que tratava o retorno. Na manhã seguinte, o credenciamento parou.</p>
+            <p><b class="k">T</b> Restabelecer o serviço, medir o impacto e propor como evitar a repetição.</p>
+            <p><b class="k">A</b> Identifiquei a causa e corrigi a rota pela configuração. Depois reapliquei o código de tratamento do retorno numa mudança emergencial. Levantei o impacto com dados: quantas propostas pararam, em que etapa e por quanto tempo ficaram sem retorno do cadastro. Escrevi o pós-mortem com linha do tempo, causa raiz e lições: checklist e documentação de deploy, code review, testes automatizados, plano de rollback, treinamento de escalonamento e monitoramento.</p>
+            <p><b class="k">R</b> O credenciamento voltou em cerca de 3 horas. O retorno do cadastro levou mais tempo para se normalizar, porque o que ficou preso precisou ser reprocessado, e o pós-mortem separou os dois impactos.</p>
+        </article>
+
+        <article class="card story" id="cpq">
+            <h2>Desligamento do Salesforce CPQ</h2>
+            <p><b class="k">S</b> A jornada de formalização e a renegociação dependiam do pacote Salesforce CPQ, que seria desligado. A operação comercial não podia parar.</p>
+            <p><b class="k">T</b> Eu fazia parte da frente de desligamento. Minha parte era tirar a dependência do pacote nos fluxos de formalização e renegociação.</p>
+            <p><b class="k">A</b> Mapeei as consultas e gravações que esses fluxos faziam nos objetos do pacote, inclusive na etapa de criação do contrato, que precisou ser refeita sem o pacote. Substituí esse acesso por APIs de proposta, de consulta e de upsert, e refatorei os Flows de formalização PJ e de renegociação para usá-las. Removi o código que deixou de ser usado. No go-live, ajudei a resolver erros de permissão de classes Apex em perfis de executivo, gestor e estagiário.</p>
+            <p><b class="k">R</b> O pacote foi desligado com a jornada funcionando.</p>
+        </article>
+
+        <article class="card story" id="agrupamento">
+            <h2>Ponto focal do agrupamento de lojistas</h2>
+            <p><b class="k">S</b> A jornada de agrupamento de lojistas tinha incidentes frequentes e nenhuma pessoa que concentrasse o conhecimento.</p>
+            <p><b class="k">T</b> Assumi como ponto focal: entender o domínio, priorizar e resolver.</p>
+            <p><b class="k">A</b> Mapeei 9 problemas, classifiquei 4 como críticos e criei ou refinei 6 histórias e bugs. Com o time, tratamos 7 problemas; os que corrigi diretamente foram efetivação, reagrupamento, redirecionamento e o campo de razão social. Participei da concepção da nova API de grupo econômico, mapeando os campos e o problema de matriz e filial, e migrei a jornada para ela. Analisei a intersecção de CNPJs entre grupos e entreguei a cadeia societária por CNPJ, no back e no front. Documentei o domínio e passei o conhecimento para outros desenvolvedores.</p>
+            <p><b class="k">R</b> 7 de 9 problemas tratados e 3 melhorias entregues. A área de negócio agradeceu por escrito pela rapidez e pela melhora nos problemas críticos.</p>
+        </article>
+
+        <article class="card story" id="seguranca">
+            <h2>Sprint de segurança em microsserviços</h2>
+            <p><b class="k">S</b> O painel de segurança apontava vulnerabilidades em serviços e jobs da squad. Fiz melhorias pontuais ao longo do ano; em dezembro veio uma sprint dedicada, com prazo antes do congelamento de fim de ano.</p>
+            <p><b class="k">T</b> Corrigir os serviços sob minha responsabilidade e passar as mudanças pelo comitê de mudanças.</p>
+            <p><b class="k">A</b> Em 3 serviços, um deles o middleware em Go que eu mesmo criei, corrigi TLS e mascarei PII nos logs, inclusive no modo debug, que desligava o mascaramento. Também removi segredos expostos, restringi permissões de IAM, adicionei timeouts e passei containers para execução sem root. Antes de descomissionar uma aplicação e arquivar um repositório, validei o uso com os donos. Defendi as mudanças no comitê.</p>
+            <p><b class="k">R</b> Tudo dentro do prazo: 3 serviços remediados, 1 aplicação desativada e 1 repositório arquivado.</p>
+        </article>
+
+        <article class="card story" id="hackathon">
+            <h2>Hackathon de componentes seguros · 3º lugar</h2>
+            <p><b class="k">S</b> O hackathon interno de segurança tinha o tema "segurança como componente reutilizável". No canal de desenvolvimento Salesforce, eu via cada entrega reimplementar o mascaramento de CPF, CNPJ, e-mail, telefone e tokens nos logs, sem padrão.</p>
+            <p><b class="k">T</b> Me inscrevi sozinho com esse case. Ele foi selecionado para a fase de MVP, o time o escolheu numa votação entre 3 propostas e eu fiquei com a coordenação.</p>
+            <p><b class="k">A</b> Defini a fronteira: uma camada antes da ferramenta de observabilidade, não um substituto dela. Dividi as frentes e, na metade do prazo, propus cortar classificação, múltiplos exportadores e métricas para entregar só o mascaramento funcionando. Testei o componente numa aplicação Node, adaptei a aplicação de exemplo, apoiei a documentação e gravei a contextualização do problema no pitch. A SDK em Python foi escrita por colegas do time.</p>
+            <p><b class="k">R</b> 3º lugar e um canal de continuidade para avaliar a evolução do componente.</p>
+        </article>
+
+        <article class="card story" id="middleware">
+            <h2>Um middleware em Go do zero à manutenção</h2>
+            <p><b class="k">S</b> O CRM precisava do número lógico dos terminais de um estabelecimento, guardado num sistema sem integração direta.</p>
+            <p><b class="k">T</b> Construir a integração e mantê-la em produção.</p>
+            <p><b class="k">A</b> Em 2025, criei o repositório e o cadastro da aplicação: um middleware em Go exposto pelo API Gateway (VPC endpoint), com segredos no Secrets Manager, rodando em EKS, com testes unitários e validação em desenvolvimento, homologação e produção. Em 2026, migrei a rota para a nova governança de APIs e, na sprint de segurança, tratei as falhas da integração e mascarei os logs.</p>
+            <p><b class="k">R</b> O serviço está em produção desde 2025, sob minha responsabilidade do começo ao fim.</p>
+        </article>
+    </main>
+</body>
+</html>
