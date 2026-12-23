@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <title>Casos profissionais — André Miyazawa</title>
+    <meta name="theme-color" content="#0d1117" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="../assets/LogoCoffeeWhite.ico" type="image/x-icon" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <style>
+        .doc { max-width: 860px; margin: 0 auto; padding: 48px 20px 80px; }
+        .doc-head { margin-bottom: 32px; }
+        .doc-head h1 { margin: 6px 0 8px; font-size: clamp(1.8rem, 4vw, 2.4rem); color: var(--heading); }
+        .doc-head p { margin: 0; color: var(--text-muted); }
+        .back { display: inline-flex; gap: 8px; align-items: center; margin-bottom: 28px; color: var(--text-muted); font-size: 0.9rem; }
+        .back:hover { color: var(--heading); }
+        .case { padding: 26px 26px 22px; margin-bottom: 22px; }
+        .case h2 { margin: 0 0 4px; font-size: 1.25rem; color: var(--heading); }
+        .case .period { margin: 0 0 16px; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.8rem; color: var(--text-muted); }
+        .case dl { margin: 0 0 16px; }
+        .case dt { margin-top: 12px; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #9ecbff; }
+        .case dd { margin: 4px 0 0; }
+        .case dd ul { margin: 4px 0 0; padding-left: 18px; }
+        .case .chips { margin-top: 6px; }
+    </style>
+</head>
+<body>
+    <main class="doc">
+        <a class="back" href="../"><i class="fa-solid fa-arrow-left"></i>Portfólio</a>
+
+        <header class="doc-head">
+            <span class="eyebrow">// casos profissionais</span>
+            <h1>O que construí na Rede</h1>
+            <p>Projetos do dia a dia no credenciamento de lojistas, com nomes genéricos: sistemas internos e dados do banco ficam de fora.</p>
+        </header>
+
+        <article class="card case">
+            <h2>Migração de integrações do CRM para a nova governança de APIs</h2>
+            <p class="period">2026</p>
+            <dl>
+                <dt>Problema</dt>
+                <dd>O banco passou a exigir que todas as integrações passassem por novos gateways com autenticação forte. A frente de credenciamento não tinha um mapa das rotas que usava.</dd>
+                <dt>Solução</dt>
+                <dd>Inventário de 27 integrações, com a classe de origem e o equivalente novo; chamadas com STS (OAuth2), mTLS e headers de rastreabilidade; piloto controlado e rollout monitorado.</dd>
+                <dt>Meu papel</dt>
+                <dd>Liderei a frente de credenciamento:
+                    <ul>
+                        <li>mapeamento das rotas por gateway;</li>
+                        <li>implementação das chamadas no CRM;</li>
+                        <li>alinhamento com 4 times donos de APIs, incluindo a proposta de um serviço intermediário para um gateway em descontinuação;</li>
+                        <li>piloto e investigação de chamadas residuais ao legado no rollout.</li>
+                    </ul>
+                </dd>
+                <dt>Resultado</dt>
+                <dd>14 integrações migradas, 8 dispensadas e 5 pendentes. Piloto com 7 operações reais sem nenhuma chamada ao legado.</dd>
+            </dl>
+            <div class="chips"><span class="chip">Apex</span><span class="chip">OAuth2 / STS</span><span class="chip">mTLS</span><span class="chip">API Gateway</span><span class="chip">Datadog</span></div>
+        </article>
+
+        <article class="card case">
+            <h2>Middleware em Go entre o CRM e o gerenciador de terminais</h2>
+            <p class="period">2025 — atual</p>
+            <dl>
+                <dt>Problema</dt>
+                <dd>O CRM precisava consultar o número lógico dos terminais de um estabelecimento num sistema sem integração direta.</dd>
+                <dt>Solução</dt>
+                <dd>Um middleware em Go exposto pelo API Gateway (VPC endpoint), com segredos no Secrets Manager, rodando em EKS.</dd>
+                <dt>Meu papel</dt>
+                <dd>Criei o repositório e o cadastro da aplicação, desenvolvi e testei nos três ambientes. Depois migrei a rota para a nova governança de APIs e fiz as correções de segurança (tratamento de falhas, logs mascarados).</dd>
+                <dt>Resultado</dt>
+                <dd>Em produção desde 2025, com evolução contínua.</dd>
+            </dl>
+            <div class="chips"><span class="chip">Go</span><span class="chip">API Gateway</span><span class="chip">Secrets Manager</span><span class="chip">EKS</span></div>
+        </article>
+
+        <article class="card case">
+            <h2>Remediação de segurança em microsserviços</h2>
+            <p class="period">2026</p>
+            <dl>
+                <dt>Problema</dt>
+                <dd>Vulnerabilidades apontadas pelo painel de segurança em serviços e jobs da squad.</dd>
+                <dt>Solução</dt>
+                <dd>TLS, mascaramento de PII nos logs (inclusive no modo debug, que desligava o mascaramento), remoção de segredos expostos, IAM com privilégio mínimo, containers sem root e timeouts; descomissionamento de serviços sem uso.</dd>
+                <dt>Meu papel</dt>
+                <dd>Desenvolvi as correções, validei o uso com os donos antes de descomissionar e defendi as mudanças no comitê de mudanças.</dd>
+                <dt>Resultado</dt>
+                <dd>3 serviços remediados, 1 aplicação descomissionada e 1 repositório arquivado antes do congelamento de fim de ano.</dd>
+            </dl>
+            <div class="chips"><span class="chip">Go</span><span class="chip">Node.js</span><span class="chip">Python</span><span class="chip">EKS</span><span class="chip">Glue</span><span class="chip">IAM</span><span class="chip">Secrets Manager</span><span class="chip">Helm</span><span class="chip">Docker</span></div>
+        </article>
+
+        <article class="card case">
+            <h2>Remoção de um pacote gerenciado crítico do CRM (Salesforce CPQ)</h2>
+            <p class="period">2025</p>
+            <dl>
+                <dt>Problema</dt>
+                <dd>A jornada comercial dependia do pacote CPQ, que seria desligado, e a operação não podia parar.</dd>
+                <dt>Solução</dt>
+                <dd>Mapeamento das consultas e gravações no pacote; substituição por APIs de proposta (consulta e upsert); refatoração dos Flows de formalização e renegociação.</dd>
+                <dt>Meu papel</dt>
+                <dd>Participei da frente. Minha parte foi mapear as consultas e gravações no pacote, fazer a substituição nos fluxos de formalização PJ e renegociação e dar suporte ao go-live (permissões de classes e perfis).</dd>
+                <dt>Resultado</dt>
+                <dd>Pacote desligado com a jornada funcionando.</dd>
+            </dl>
+            <div class="chips"><span class="chip">Apex</span><span class="chip">Flow</span><span class="chip">Salesforce CPQ</span><span class="chip">REST</span></div>
+        </article>
+
+        <article class="card case">
+            <h2>Logging seguro com mascaramento de PII · 3º lugar em hackathon interno</h2>
+            <p class="period">2026</p>
+            <dl>
+                <dt>Problema</dt>
+                <dd>Cada time reimplementava o mascaramento de CPF, CNPJ, e-mail, telefone e tokens nos logs.</dd>
+                <dt>Solução</dt>
+                <dd>Uma camada que mascara dados sensíveis antes de os logs chegarem à observabilidade. O MVP foi uma SDK em Python demonstrada num job AWS Glue com CloudWatch, usando dados fictícios.</dd>
+                <dt>Meu papel</dt>
+                <dd>Idealizei a proposta e coordenei o time de 5 pessoas: escrevi o case de inscrição, reduzi o escopo do MVP, testei o componente numa aplicação Node, apoiei a documentação e abri o pitch. A SDK foi escrita por colegas do time.</dd>
+                <dt>Resultado</dt>
+                <dd>3º lugar. O projeto foi levado para avaliação de continuidade.</dd>
+            </dl>
+            <div class="chips"><span class="chip">Python</span><span class="chip">AWS Glue</span><span class="chip">CloudWatch</span><span class="chip">Node.js</span></div>
+        </article>
+    </main>
+</body>
+</html>
