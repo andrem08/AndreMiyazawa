@@ -1041,6 +1041,43 @@ button {
   grid-auto-flow: dense;
 }
 
+#projects-grid {
+  grid-template-columns: repeat(6, 1fr);
+}
+
+#projects-grid > * {
+  grid-column: span 2;
+}
+
+#projects-grid > .work-card {
+  grid-column: span 3;
+}
+
+#projects-grid > .work-featured,
+#projects-grid > .work-card.open {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 900px) {
+  #projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  #projects-grid > *,
+  #projects-grid > .work-card {
+    grid-column: auto;
+  }
+  #projects-grid > .work-featured,
+  #projects-grid > .work-card.open {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 760px) {
+  #projects-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Card aberto (e o projeto em destaque) ocupa a linha inteira, com os detalhes em duas colunas */
 .work-card.open,
 .work-featured {
@@ -1084,16 +1121,17 @@ button {
 .work-card.open .work-details {
   display: grid;
   grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto 1fr;
   gap: 0 36px;
 }
 
 .work-card.open .work-details > :nth-child(3) {
   grid-column: 2;
-  grid-row: 1 / span 2;
+  grid-row: 1 / span 3;
 }
 
 .work-card.open .work-details > :nth-child(4) {
-  grid-column: 1 / -1;
+  grid-column: 1;
 }
 
 @media (max-width: 900px) {
