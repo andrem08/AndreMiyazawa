@@ -349,17 +349,60 @@
       btn.querySelector('span').textContent = open ? t().experience.readLess : t().experience.readMore;
     });
 
-    // Delegação: "ver detalhes" nos cards de projetos profissionais
-    $('#work-grid').addEventListener('click', e => {
-      const btn = e.target.closest('.work-toggle');
-      if (!btn) return;
-      const details = $(`#${btn.getAttribute('aria-controls')}`);
-      const open = details.hidden;
-      details.hidden = !open;
-      btn.closest('.work-card').classList.toggle('open', open);
+    // Cards de projetos profissionais: "ver detalhes" abre um card por vez;
+    // com o card aberto, um toque deliberado nele fecha.
+    const workGrid = $('#work-grid');
+    const scrollOpts = { block: 'nearest', behavior: reduceMotion ? 'auto' : 'smooth' };
+
+    function setWorkOpen(card, open) {
+      const btn = card.querySelector('.work-toggle');
+      $(`#${btn.getAttribute('aria-controls')}`).hidden = !open;
+      card.classList.toggle('open', open);
       btn.setAttribute('aria-expanded', String(open));
       btn.querySelector('span').textContent = open ? t().experience.readLess : t().experience.readMore;
-      if (open) btn.closest('.work-card').scrollIntoView({ block: 'nearest', behavior: reduceMotion ? 'auto' : 'smooth' });
+      card.dataset.openedAt = open ? String(Date.now()) : '';
+    }
+
+    // Só vale como toque um gesto de um dedo, curto e sem arrastar.
+    // Rolagem e pinça disparam pointercancel (navegador assume o gesto) ou movem o ponteiro.
+    const activePointers = new Set();
+    let tap = null;
+    workGrid.addEventListener('pointerdown', e => {
+      activePointers.add(e.pointerId);
+      tap = activePointers.size === 1 && e.isPrimary ? { x: e.clientX, y: e.clientY, t: performance.now() } : null;
+    });
+    window.addEventListener('pointermove', e => {
+      if (tap && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) > 10) tap = null;
+    }, { passive: true });
+    window.addEventListener('pointerup', e => {
+      if (tap && performance.now() - tap.t > 600) tap = null; // toque longo: seleção de texto
+      activePointers.delete(e.pointerId);
+    });
+    window.addEventListener('pointercancel', e => {
+      tap = null;
+      activePointers.delete(e.pointerId);
+    });
+
+    workGrid.addEventListener('click', e => {
+      const btn = e.target.closest('.work-toggle');
+      if (btn) {
+        const card = btn.closest('.work-card');
+        const open = !card.classList.contains('open');
+        if (open) $$('.work-card.open', workGrid).forEach(c => c !== card && setWorkOpen(c, false));
+        setWorkOpen(card, open);
+        card.scrollIntoView(scrollOpts);
+        tap = null;
+        return;
+      }
+      const card = e.target.closest('.work-card.open');
+      const deliberate = card && tap && e.detail <= 1
+        && !e.target.closest('a, button, input, select, textarea')
+        && !String(window.getSelection() || '')
+        && Date.now() - Number(card.dataset.openedAt || 0) > 600;
+      tap = null;
+      if (!deliberate) return;
+      setWorkOpen(card, false);
+      card.scrollIntoView(scrollOpts);
     });
 
     $('.copy-email').addEventListener('click', async e => {
