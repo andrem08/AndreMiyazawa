@@ -53,6 +53,7 @@ const SKILL_ITEMS = [
 
 // Projetos profissionais na Rede (textos em LANGUAGES[lang].projects.work, mesma ordem)
 const WORK_PROJECTS = [
+  { icon: 'fa-solid fa-layer-group', featured: true, tags: ['Apex', 'LWC', 'Flow', 'REST', 'API Gateway', 'Feature flags'] },
   { icon: 'fa-solid fa-route', tags: ['Apex', 'OAuth2 / STS', 'mTLS', 'API Gateway', 'Datadog'] },
   { icon: 'fa-brands fa-salesforce', tags: ['Apex', 'Flow', 'Salesforce CPQ', 'REST'] },
   { icon: 'fa-solid fa-trophy', tags: ['Python', 'AWS Glue', 'CloudWatch', 'Node.js'] }
@@ -163,7 +164,7 @@ const LANGUAGES = {
               current: true,
               bullets: [
                 'Liderei a migração do credenciamento na <b>Salesforce</b> para a <b>nova governança de APIs</b> do banco. Mapeei 27 integrações por gateway, implementei as chamadas em <b>Apex</b> com <b>OAuth2/STS</b>, <b>mTLS</b> e headers de rastreabilidade e alinhei a migração com 4 times donos de APIs. Executei o piloto sem nenhuma chamada ao legado e acompanhei o rollout no <b>Datadog</b>: 14 integrações migradas e 8 dispensadas.',
-                'Fui o ponto focal da jornada de <b>agrupamento de lojistas</b>, que tinha incidentes frequentes e ninguém que concentrasse o conhecimento. Mapeei 9 problemas (4 críticos), refinei as histórias e, com o time, resolvemos 7. Participei da concepção da nova <b>API de grupo econômico</b>, migrei a jornada para ela e entreguei a cadeia societária por CNPJ no back-end e no front-end, documentando o domínio para o time.',
+                'Fui o ponto focal do <b>agrupamento de lojistas</b>, o fluxo que espelha taxas entre empresas do mesmo grupo e que quase ninguém no time conhecia. Diagnostiquei 8 problemas e 5 melhorias com causa raiz, corrigi os críticos, desenhei a migração para uma nova <b>API de grupos</b> e entreguei a cadeia societária por CNPJ: os chamados do fluxo caíram <b>67%</b>, de 17 para 5,5 por mês.',
                 'Adaptei o credenciamento ao <b>CNPJ alfanumérico</b>, o novo formato definido pela Receita Federal. Ajustei os dados cadastrais e a consulta de propostas em <b>Apex</b> e <b>LWC</b> e testei de ponta a ponta as telas de gestão de propostas, status da conta e acompanhamento dos credenciamentos. A adaptação saiu em etapas entre abril e agosto de 2026.',
                 'Desenvolvi o <b>microfrontend em Angular</b> e as <b>APIs em Go</b> de um painel para gestores comerciais com um resumo inteligente gerado por <b>IA generativa</b>. Construí as APIs que alimentam o painel, integrei o front ao portal web da área comercial e levei as duas partes até produção em cerca de um mês.'
               ]
@@ -261,6 +262,26 @@ const LANGUAGES = {
       problemLabel: 'Problema',
       solutionLabel: 'Solução',
       work: [
+        {
+          title: 'Agrupamento de estabelecimentos: estabilização e nova API de grupos',
+          summary: 'Assumi como ponto focal o fluxo que espelha as taxas negociadas entre empresas do mesmo grupo. Ele chegou a 18 chamados num mês e quase ninguém no time o conhecia. Diagnostiquei os erros, corrigi os críticos, desenhei a migração para uma API de grupos e os chamados do fluxo caíram 67%.',
+          stats: [
+            { value: '−67%', label: 'chamados por mês (17 → 5,5)' },
+            { value: '8 + 5', label: 'problemas e melhorias diagnosticados' },
+            { value: '6 meses', label: 'como ponto focal' }
+          ],
+          problem: 'O agrupamento junta estabelecimentos de um mesmo cliente para espelhar as taxas negociadas de um para os demais, o que exige vínculo societário e o mesmo grupo econômico. A lógica estava espalhada entre código legado e vários sistemas, os erros não eram tratados nem medidos e o conhecimento estava com um desenvolvedor que deixava o time. Em junho de 2026 o fluxo chegou a 18 chamados; 70% deles eram de espelhamento de taxa.',
+          solution: 'Diagnóstico completo do fluxo, com as correções rápidas separadas das estruturais. A jornada passou a usar uma API de grupos no lugar dos dados desatualizados da conta no CRM, com piloto por feature flag, retry e logs de integração. Entraram também a consulta da cadeia societária por CNPJ e um padrão de tagueamento de erros com códigos de negócio.',
+          role: [
+            'Fiz a transição com o desenvolvedor que saía e escrevi o diagnóstico: 8 problemas e 5 melhorias, cada um com causa raiz, impacto, volume e opções de solução com prazo.',
+            'Corrigi o reagrupamento após desagrupamento, a efetivação do grupo, o redirecionamento incorreto, as mensagens de erro e o campo de razão social.',
+            'Conduzi o inception da nova API de grupos, organizei a reunião com o time dono da API e documentei a migração. O documento virou a base das regras de negócio da PO.',
+            'Analisei a intersecção de CNPJs entre grupos e entreguei a cadeia societária por CNPJ no back-end e no front-end.',
+            'Representei a jornada no kick-off de problemas recorrentes, com cerca de 22 pessoas de outros times.',
+            'Defini o padrão de tagueamento e os códigos de erro, fiz code review e pareamento com quem implementou a migração e documentei o domínio para o time.'
+          ],
+          result: 'Os chamados do fluxo caíram de 17 para 5,5 por mês (−67%), comparando maio–junho com julho–agosto de 2026. O resultado é do time, com o diagnóstico e as correções críticas sob minha condução. A área de negócio agradeceu por escrito pela rapidez, meu mapeamento virou o modelo pedido para a renegociação e a migração para a API de grupos está em piloto por feature flag.'
+        },
         {
           title: 'Migração para a nova governança de APIs',
           summary: 'Liderei a migração das integrações do credenciamento na Salesforce para os novos gateways de APIs do banco, com autenticação forte.',
@@ -426,7 +447,7 @@ const LANGUAGES = {
               current: true,
               bullets: [
                 'Led the migration of merchant onboarding in <b>Salesforce</b> to the bank\'s <b>new API governance</b>. I mapped 27 integrations by gateway, implemented the calls in <b>Apex</b> with <b>OAuth2/STS</b>, <b>mTLS</b> and tracing headers, and aligned the migration with 4 API-owning teams. I ran the pilot with no legacy calls, then monitored the rollout in <b>Datadog</b>: 14 integrations migrated and 8 retired.',
-                'Was the focal point for the <b>merchant grouping</b> journey, which had frequent incidents and no one holding the domain knowledge. I mapped 9 issues (4 critical), refined the stories and, with the team, resolved 7. I helped design the new <b>economic-group API</b>, migrated the journey to it and delivered the corporate ownership chain by CNPJ on back end and front end, documenting the domain for the team.',
+                'Was the focal point for <b>merchant grouping</b>, the flow that mirrors rates across companies in the same group and that almost no one on the team knew. I diagnosed 8 issues and 5 improvements with root causes, fixed the critical ones, designed the move to a new <b>grouping API</b> and delivered the ownership chain by CNPJ: the flow\'s tickets dropped <b>67%</b>, from 17 to 5.5 per month.',
                 'Adapted onboarding to the <b>alphanumeric CNPJ</b>, the new company ID format set by the Brazilian tax authority. I updated registration data and the proposal lookup in <b>Apex</b> and <b>LWC</b>, and tested end to end the proposal management, account status and onboarding tracking screens. The work shipped in stages between April and August 2026.',
                 'Built the <b>Angular micro-frontend</b> and the <b>Go APIs</b> of a dashboard for sales managers with a smart summary generated by <b>generative AI</b>. I built the APIs that feed the dashboard, integrated the front end into the sales web portal and took both parts to production in about a month.'
               ]
@@ -524,6 +545,26 @@ const LANGUAGES = {
       problemLabel: 'Problem',
       solutionLabel: 'Solution',
       work: [
+        {
+          title: 'Merchant grouping: stabilization and a new grouping API',
+          summary: 'I became the focal point for the flow that mirrors negotiated rates across companies in the same group. It reached 18 support tickets in a month and almost no one on the team knew it. I diagnosed the failures, fixed the critical ones, designed the move to a grouping API, and the flow\'s tickets dropped 67%.',
+          stats: [
+            { value: '−67%', label: 'tickets per month (17 → 5.5)' },
+            { value: '8 + 5', label: 'issues and improvements diagnosed' },
+            { value: '6 months', label: 'as focal point' }
+          ],
+          problem: 'Grouping links a customer\'s merchants so the rates negotiated for one are mirrored to the others, which requires a shareholding link and the same economic group. The logic was spread across legacy code and several systems, errors were neither handled nor measured, and the knowledge sat with a developer who was leaving. In June 2026 the flow reached 18 tickets; 70% of them were about rate mirroring.',
+          solution: 'A full diagnosis of the flow, separating quick fixes from structural ones. The journey moved from stale account data in the CRM to a grouping API, with a feature-flag pilot, retries and integration logs. It also gained a corporate ownership chain lookup by CNPJ and an error-tagging standard with business error codes.',
+          role: [
+            'Took over from the departing developer and wrote the diagnosis: 8 issues and 5 improvements, each with root cause, impact, volume and fix options with estimates.',
+            'Fixed regrouping after ungrouping, group activation, a wrong redirect, the error messages and the company name field.',
+            'Led the inception of the new grouping API, organized the meeting with the API-owning team and documented the migration. The document became the basis for the PO\'s business rules.',
+            'Analyzed CNPJ overlap across groups and delivered the ownership chain by CNPJ on back end and front end.',
+            'Represented the journey at the recurring-issues kick-off with about 22 people from other teams.',
+            'Defined the tagging standard and error codes, did code review and pairing with the developers who built the migration, and documented the domain for the team.'
+          ],
+          result: 'The flow\'s tickets dropped from 17 to 5.5 per month (−67%), comparing May–June with July–August 2026. It was a team result, with the diagnosis and critical fixes led by me. The business area thanked us in writing for the speed, my mapping became the model requested for renegotiation, and the migration to the grouping API is in a feature-flag pilot.'
+        },
         {
           title: 'Migration to the new API governance',
           summary: 'Led the migration of the onboarding integrations in Salesforce to the bank\'s new API gateways, with strong authentication.',

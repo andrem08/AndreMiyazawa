@@ -138,12 +138,13 @@
     $('#work-grid').innerHTML = WORK_PROJECTS.map((proj, i) => {
       const w = p.work[i];
       return `
-      <article class="card project-card work-card reveal" style="--delay:${(i % 3) * 0.08}s">
+      <article class="card project-card work-card${proj.featured ? ' work-featured' : ''} reveal" style="--delay:${(i % 3) * 0.08}s">
         <div class="project-top">
           <span class="skill-icon"><i class="${proj.icon}"></i></span>
         </div>
         <h3>${w.title}</h3>
         <p>${w.summary}</p>
+        ${w.stats ? `<div class="work-stats">${w.stats.map(s => `<div><strong class="gradient-text">${s.value}</strong><span>${s.label}</span></div>`).join('')}</div>` : ''}
         <div class="work-details" id="work-details-${i}" hidden>
           <p class="project-detail"><strong>${p.problemLabel}</strong>${w.problem}</p>
           <p class="project-detail"><strong>${p.solutionLabel}</strong>${w.solution}</p>
