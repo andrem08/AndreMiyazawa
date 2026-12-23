@@ -54,10 +54,8 @@ const SKILL_ITEMS = [
 // Projetos profissionais na Rede (textos em LANGUAGES[lang].projects.work, mesma ordem)
 const WORK_PROJECTS = [
   { icon: 'fa-solid fa-route', tags: ['Apex', 'OAuth2 / STS', 'mTLS', 'API Gateway', 'Datadog'] },
-  { icon: 'fa-brands fa-golang', tags: ['Go', 'API Gateway', 'Secrets Manager', 'EKS'] },
-  { icon: 'fa-solid fa-lock', tags: ['Go', 'Node.js', 'Python', 'EKS', 'IAM', 'Glue'] },
   { icon: 'fa-brands fa-salesforce', tags: ['Apex', 'Flow', 'Salesforce CPQ', 'REST'] },
-  { icon: 'fa-solid fa-trophy', tags: ['Python', 'AWS Glue', 'CloudWatch'] }
+  { icon: 'fa-solid fa-trophy', tags: ['Python', 'AWS Glue', 'CloudWatch', 'Node.js'] }
 ];
 
 // Projetos públicos no GitHub (github.com/andrem08)
@@ -260,36 +258,47 @@ const LANGUAGES = {
       personalLabel: 'Pessoais e acadêmicos',
       roleLabel: 'Meu papel',
       resultLabel: 'Resultado',
+      problemLabel: 'Problema',
+      solutionLabel: 'Solução',
       work: [
         {
           title: 'Migração para a nova governança de APIs',
-          desc: 'O banco passou a exigir que todas as integrações usassem novos gateways com autenticação forte. Mapeei as rotas do credenciamento e migrei as chamadas do CRM para OAuth2/STS, mTLS e headers de rastreabilidade.',
-          role: 'Liderei a frente de credenciamento: inventário, implementação, alinhamento com 4 times donos de APIs e piloto.',
-          result: '27 integrações mapeadas, 14 migradas e 8 dispensadas. Piloto com operações reais sem nenhuma chamada ao legado.'
-        },
-        {
-          title: 'Middleware em Go para o gerenciador de terminais',
-          desc: 'O CRM precisava consultar o número lógico dos terminais de cada estabelecimento num sistema sem integração direta. A solução foi um middleware em Go exposto pelo API Gateway, com segredos no Secrets Manager, rodando em EKS.',
-          role: 'Criei o repositório e testei nos três ambientes. Depois migrei a rota para a nova governança de APIs e reforcei a segurança.',
-          result: 'Em produção desde 2025, sob minha responsabilidade.'
-        },
-        {
-          title: 'Remediação de segurança em microsserviços',
-          desc: 'Vulnerabilidades em serviços e jobs da squad: TLS, mascaramento de PII nos logs (inclusive no modo debug), segredos expostos, IAM com privilégio mínimo, containers sem root e timeouts.',
-          role: 'Desenvolvi as correções, validei o uso com os donos antes de descomissionar e defendi as mudanças no comitê de mudanças.',
-          result: '3 serviços remediados, 1 aplicação descomissionada e 1 repositório arquivado antes do congelamento de fim de ano.'
+          summary: 'Liderei a migração das integrações do credenciamento na Salesforce para os novos gateways de APIs do banco, com autenticação forte.',
+          problem: 'O banco passou a exigir que todas as integrações passassem por novos gateways com autenticação forte e marcou o desligamento do gateway legado. A frente de credenciamento não tinha um mapa das rotas que usava.',
+          solution: 'Inventário de 27 integrações, com a classe Apex de origem e o equivalente novo de cada uma. Chamadas reescritas com STS (OAuth2), mTLS e headers de rastreabilidade, validadas num piloto controlado e acompanhadas no rollout pelo Datadog.',
+          role: [
+            'Mapeei as rotas por gateway e classifiquei cada uma em migrar, dispensar ou pendente.',
+            'Implementei as novas chamadas no CRM.',
+            'Alinhei a migração com 4 times donos de APIs e propus um serviço intermediário para um gateway em descontinuação.',
+            'Executei o piloto e investiguei chamadas residuais ao legado por perfil, fila e horário.'
+          ],
+          result: '14 integrações migradas, 8 dispensadas e 5 pendentes. O piloto rodou 4 credenciamentos, 2 renegociações e 1 agrupamento reais sem nenhuma chamada ao legado.'
         },
         {
           title: 'Remoção do Salesforce CPQ',
-          desc: 'A jornada comercial dependia de um pacote gerenciado crítico que seria desligado, e a operação não podia parar. As consultas e gravações no pacote foram trocadas por APIs de proposta.',
-          role: 'Participei da frente: fiz a substituição nos Flows de formalização PJ e renegociação, refiz a criação do contrato e dei suporte ao go-live.',
-          result: 'Pacote desligado com a jornada funcionando.'
+          summary: 'Participei da remoção de um pacote gerenciado crítico do CRM, trocando o acesso ao pacote por APIs nos fluxos da jornada comercial.',
+          problem: 'A formalização e a renegociação dependiam do pacote Salesforce CPQ, que seria desligado. A operação comercial não podia parar.',
+          solution: 'Mapeamento das consultas e gravações feitas nos objetos do pacote, substituição por APIs de proposta (consulta e upsert) e refatoração dos Flows e da criação do contrato.',
+          role: [
+            'Mapeei as consultas e gravações que os fluxos faziam no pacote, inclusive na criação do contrato.',
+            'Troquei esse acesso pelas APIs de proposta e refatorei os Flows de formalização PJ e renegociação.',
+            'Removi o código que deixou de ser usado.',
+            'No go-live, ajudei a corrigir permissões de classes Apex por perfil de usuário.'
+          ],
+          result: 'Pacote desligado com a formalização e a renegociação funcionando.'
         },
         {
           title: 'Logging seguro com mascaramento de PII',
-          desc: 'Cada time reimplementava o mascaramento de CPF, CNPJ, e-mail e tokens nos logs. A proposta foi uma camada que mascara dados sensíveis antes de chegarem à observabilidade; o MVP foi uma SDK em Python num job AWS Glue.',
-          role: 'Idealizei a proposta e coordenei o time de 5 pessoas. A SDK foi escrita por colegas do time.',
-          result: '3º lugar em hackathon interno de segurança. O projeto foi levado para avaliação de continuidade.'
+          summary: 'Idealizei e coordenei uma camada que mascara dados sensíveis nos logs, 3º lugar num hackathon interno de segurança.',
+          problem: 'Cada time reimplementava o mascaramento de CPF, CNPJ, e-mail, telefone e tokens nos logs, sem um padrão comum.',
+          solution: 'Uma camada reutilizável que mascara dados sensíveis antes de os logs chegarem à ferramenta de observabilidade, sem substituí-la. O MVP foi uma SDK em Python demonstrada num job AWS Glue com CloudWatch, usando dados fictícios.',
+          role: [
+            'Escrevi sozinho o case de inscrição; ele foi selecionado para a fase de MVP e escolhido pelo time numa votação entre 3 propostas.',
+            'Coordenei o time de 5 pessoas e, na metade do prazo, cortei o escopo para entregar só o mascaramento funcionando.',
+            'Testei o componente numa aplicação Node, apoiei a documentação e abri o pitch.',
+            'A SDK foi escrita por colegas do time.'
+          ],
+          result: '3º lugar. O projeto foi levado para avaliação de continuidade.'
         }
       ],
       code: 'Código',
@@ -512,36 +521,47 @@ const LANGUAGES = {
       personalLabel: 'Personal and academic',
       roleLabel: 'My role',
       resultLabel: 'Result',
+      problemLabel: 'Problem',
+      solutionLabel: 'Solution',
       work: [
         {
           title: 'Migration to the new API governance',
-          desc: 'The bank started requiring every integration to go through new gateways with strong authentication. I mapped the onboarding routes and migrated the CRM calls to OAuth2/STS, mTLS and tracing headers.',
-          role: 'Led the onboarding front: inventory, implementation, alignment with 4 API-owning teams and the pilot.',
-          result: '27 integrations mapped, 14 migrated and 8 retired. Pilot with real operations and no legacy calls.'
-        },
-        {
-          title: 'Go middleware for terminal management',
-          desc: 'The CRM needed the logical number of each merchant\'s terminals from a system with no direct integration. The answer was a Go middleware exposed through API Gateway, with secrets in Secrets Manager, running on EKS.',
-          role: 'Created the repository and tested it across three environments. Later migrated the route to the new API governance and hardened its security.',
-          result: 'In production since 2025, under my ownership.'
-        },
-        {
-          title: 'Security remediation in microservices',
-          desc: 'Vulnerabilities in the squad\'s services and jobs: TLS, PII masking in logs (including debug mode), exposed secrets, least-privilege IAM, non-root containers and timeouts.',
-          role: 'Built the fixes, confirmed usage with owners before decommissioning and defended the changes at the change advisory board.',
-          result: '3 services remediated, 1 application decommissioned and 1 repository archived before the year-end freeze.'
+          summary: 'Led the migration of the onboarding integrations in Salesforce to the bank\'s new API gateways, with strong authentication.',
+          problem: 'The bank started requiring every integration to go through new gateways with strong authentication and scheduled the legacy gateway shutdown. The onboarding front had no map of the routes it used.',
+          solution: 'An inventory of 27 integrations, with the source Apex class and the new equivalent for each. Calls rewritten with STS (OAuth2), mTLS and tracing headers, validated in a controlled pilot and monitored in Datadog during rollout.',
+          role: [
+            'Mapped the routes by gateway and classified each one as migrate, retire or pending.',
+            'Implemented the new calls in the CRM.',
+            'Aligned the migration with 4 API-owning teams and proposed an intermediate service for a gateway being retired.',
+            'Ran the pilot and investigated residual legacy calls by profile, queue and time of day.'
+          ],
+          result: '14 integrations migrated, 8 retired and 5 pending. The pilot ran 4 onboardings, 2 renegotiations and 1 grouping with real data and no legacy calls.'
         },
         {
           title: 'Salesforce CPQ removal',
-          desc: 'The sales journey depended on a critical managed package that was being shut down, and operations could not stop. Package queries and writes were replaced with proposal APIs.',
-          role: 'Part of the team: replaced the package in the business formalization and renegotiation Flows, rebuilt contract creation and supported the go-live.',
-          result: 'Package shut down with the journey working.'
+          summary: 'Took part in removing a critical managed package from the CRM, replacing package access with APIs in the sales journey flows.',
+          problem: 'Formalization and renegotiation depended on the Salesforce CPQ package, which was being shut down. Sales operations could not stop.',
+          solution: 'Mapping of the queries and writes on the package objects, replacement with proposal APIs (lookup and upsert) and refactoring of the Flows and of contract creation.',
+          role: [
+            'Mapped the queries and writes the flows made on the package, including contract creation.',
+            'Replaced that access with the proposal APIs and refactored the business formalization and renegotiation Flows.',
+            'Removed the code that was no longer used.',
+            'At go-live, helped fix Apex class permissions by user profile.'
+          ],
+          result: 'Package shut down with formalization and renegotiation working.'
         },
         {
           title: 'Secure logging with PII masking',
-          desc: 'Every team re-implemented masking of personal IDs, company IDs, e-mails and tokens in logs. The idea: a layer that masks sensitive data before it reaches observability; the MVP was a Python SDK in an AWS Glue job.',
-          role: 'Came up with the idea and coordinated the 5-person team. The SDK was written by teammates.',
-          result: '3rd place in an internal security hackathon. The project was taken forward for evaluation.'
+          summary: 'Came up with and coordinated a layer that masks sensitive data in logs, 3rd place in an internal security hackathon.',
+          problem: 'Every team re-implemented masking of personal IDs, company IDs, e-mails, phone numbers and tokens in logs, with no common standard.',
+          solution: 'A reusable layer that masks sensitive data before logs reach the observability tool, without replacing it. The MVP was a Python SDK shown in an AWS Glue job with CloudWatch, using fake data.',
+          role: [
+            'Wrote the entry case on my own; it was selected for the MVP phase and chosen by the team in a vote among 3 proposals.',
+            'Coordinated the 5-person team and, halfway through, cut the scope to deliver working masking only.',
+            'Tested the component in a Node application, supported the documentation and opened the pitch.',
+            'The SDK was written by teammates.'
+          ],
+          result: '3rd place. The project was taken forward for evaluation.'
         }
       ],
       code: 'Code',
