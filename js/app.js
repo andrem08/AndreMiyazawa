@@ -101,7 +101,6 @@
           <h4 class="role-title">${r.title}</h4>
           <span class="date-pill${r.current ? ' current' : ''}"><i class="fa-regular fa-calendar"></i>${r.date}</span>
         </div>
-        ${r.note ? `<p class="role-note">${r.note}</p>` : ''}
         <ul class="bullets">${r.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
       </div>`).join('');
 
