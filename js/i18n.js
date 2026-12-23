@@ -359,7 +359,7 @@ const LANGUAGES = {
         cta: 'Ver perfil no Trailhead'
       },
       english: {
-        title: 'Curso de Inglês',
+        title: 'Curso de Língua Inglesa',
         meta: 'Cultura Inglesa · Campinas, SP · 2013 — 2017',
         text: 'Quatro anos de curso, do nível <b>Intermediate</b> ao <b>Upper Advanced</b>. A base que me permite usar o inglês no dia a dia profissional: documentação técnica, cursos e certificações internacionais.',
         tags: ['Intermediate → Upper Advanced', 'Inglês fluente', 'Proficiência profissional plena']
@@ -642,7 +642,7 @@ const LANGUAGES = {
         cta: 'View Trailhead profile'
       },
       english: {
-        title: 'English Course',
+        title: 'English Language Course',
         meta: 'Cultura Inglesa · Campinas, Brazil · 2013 — 2017',
         text: 'Four years of study, from <b>Intermediate</b> to <b>Upper Advanced</b>. The foundation that lets me use English every day at work: technical documentation, courses and international certifications.',
         tags: ['Intermediate → Upper Advanced', 'Fluent English', 'Full professional proficiency']
